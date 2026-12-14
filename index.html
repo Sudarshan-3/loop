@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ugadi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LOOP – Your Personal Home Screen Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       THEME DEFINITIONS (6 Base Themes + 6 Festival Themes)
+       ========================================================================= */
+    :root, html[data-theme="forest"] {
+      --outer-bg: #050C08;
+      --bg: #0A150F;
+      --surface: #112219;
+      --surface-var: #1A3225;
+      --widget-bg: linear-gradient(145deg, #132A1E 0%, #0D1F16 100%);
+      --border: rgba(110, 231, 183, 0.22);
+      --text: #ECFDF5;
+      --text-muted: #8FB8A0;
+      --accent: #6EE7B7;
+      --on-accent: #052014;
+      --widget-glow: 0 12px 32px -6px rgba(16, 185, 129, 0.25);
+    }
+
+    html[data-theme="ocean"] {
+      --outer-bg: #040B14;
+      --bg: #071322;
+      --surface: #0E2036;
+      --surface-var: #16304E;
+      --widget-bg: linear-gradient(145deg, #0F2845 0%, #091B30 100%);
+      --border: rgba(56, 189, 248, 0.24);
+      --text: #F0F9FF;
+      --text-muted: #8BB1CE;
+      --accent: #38BDF8;
+      --on-accent: #051829;
+      --widget-glow: 0 12px 32px -6px rgba(56, 189, 248, 0.26);
+    }
+
+    html[data-theme="sunset"] {
+      --outer-bg: #120813;
+      --bg: #1B0F1E;
+      --surface: #28172C;
+      --surface-var: #38213E;
+      --widget-bg: linear-gradient(145deg, #321A37 0%, #241328 55%, #3B1E2B 100%);
+      --border: rgba(251, 146, 60, 0.26);
+      --text: #FFF5F2;
+      --text-muted: #CCA8B7;
+      --accent: #FB923C;
+      --on-accent: #210C14;
+      --widget-glow: 0 12px 32px -6px rgba(251, 146, 60, 0.25);
+    }
+
+    html[data-theme="midnight"] {
+      --outer-bg: #06080D;
+      --bg: #0D1017;
+      --surface: #161B26;
+      --surface-var: #212736;
+      --widget-bg: linear-gradient(145deg, #171D2B 0%, #10141F 100%);
+      --border: rgba(138, 180, 248, 0.22);
+      --text: #F2F4F8;
+      --text-muted: #9AA3B5;
+      --accent: #8AB4F8;
+      --on-accent: #0C1220;
+      --widget-glow: 0 12px 32px -6px rgba(138, 180, 248, 0.22);
+    }
+
+    html[data-theme="colorful"] {
+      --outer-bg: #120A24;
+      --bg: #191030;
+      --surface: #251945;
+      --surface-var: #34245C;
+      --widget-bg: linear-gradient(135deg, #311C5C 0%, #462168 50%, #252A66 100%);
+      --border: rgba(244, 114, 182, 0.36);
+      --text: #FFF7FF;
+      --text-muted: #CBB7EB;
+      --accent: #F472B6;
+      --on-accent: #1B0A2E;
+      --widget-glow: 0 12px 34px -6px rgba(244, 114, 182, 0.34);
+    }
+
+    html[data-theme="light"] {
+      --outer-bg: #DCE4F0;
+      --bg: #F3F6FB;
+      --surface: #FFFFFF;
+      --surface-var: #E6ECF5;
+      --widget-bg: linear-gradient(145deg, #FFFFFF 0%, #EFF6FF 100%);
+      --border: rgba(37, 99, 235, 0.18);
+      --text: #0F172A;
+      --text-muted: #5B6476;
+      --accent: #2563EB;
+      --on-accent: #FFFFFF;
+      --widget-glow: 0 12px 28px -6px rgba(37, 99, 235, 0.15);
+    }
+
+    /* FESTIVAL THEMES */
+    html[data-theme="ugadi"] {
+      --outer-bg: #08120B;
+      --bg: #0E1C12;
+      --surface: #162B1D;
+      --surface-var: #203D2A;
+      --widget-bg: linear-gradient(145deg, #1A3622 0%, #122417 55%, #2E1F10 100%);
+      --border: rgba(245, 183, 0, 0.44);
+      --text: #FFFDF2;
+      --text-muted: #B8D4BE;
+      --accent: #F5B700;
+      --on-accent: #1F1502;
+      --widget-glow: 0 12px 36px -4px rgba(245, 183, 0, 0.34);
+    }
+
+    html[data-theme="diwali"] {
+      --outer-bg: #120804;
+      --bg: #1B0E07;
+      --surface: #2B170B;
+      --surface-var: #3E2211;
+      --widget-bg: linear-gradient(145deg, #3A1D0B 0%, #231006 60%, #451B10 100%);
+      --border: rgba(251, 191, 36, 0.38);
+      --text: #FFFBEB;
+      --text-muted: #D6B588;
+      --accent: #FBBF24;
+      --on-accent: #241104;
+      --widget-glow: 0 12px 36px -4px rgba(251, 191, 36, 0.32);
+    }
+
+    html[data-theme="holi"] {
+      --outer-bg: #140821;
+      --bg: #1C0D2E;
+      --surface: #291442;
+      --surface-var: #391E59;
+      --widget-bg: linear-gradient(135deg, #3C165B 0%, #24194A 50%, #1B2C4E 100%);
+      --border: rgba(236, 72, 153, 0.42);
+      --text: #FFF8FE;
+      --text-muted: #D5B8E6;
+      --accent: #EC4899;
+      --on-accent: #FFFFFF;
+      --widget-glow: 0 12px 36px -4px rgba(236, 72, 153, 0.35);
+    }
+
+    html[data-theme="sankranti"] {
+      --outer-bg: #08131A;
+      --bg: #0D1D28;
+      --surface: #152B3B;
+      --surface-var: #1E3B50;
+      --widget-bg: linear-gradient(145deg, #18364A 0%, #102536 60%, #2B2A1E 100%);
+      --border: rgba(250, 204, 21, 0.34);
+      --text: #FEFCE8;
+      --text-muted: #A3C1D4;
+      --accent: #FACC15;
+      --on-accent: #1C1905;
+      --widget-glow: 0 12px 34px -6px rgba(250, 204, 21, 0.28);
+    }
+
+    html[data-theme="christmas"] {
+      --outer-bg: #07120E;
+      --bg: #0C1B15;
+      --surface: #142B22;
+      --surface-var: #1D3B30;
+      --widget-bg: linear-gradient(145deg, #163327 0%, #0E221A 60%, #2A1418 100%);
+      --border: rgba(248, 113, 113, 0.36);
+      --text: #F8FAFC;
+      --text-muted: #A7C4B8;
+      --accent: #F87171;
+      --on-accent: #240707;
+      --widget-glow: 0 12px 34px -6px rgba(248, 113, 113, 0.28);
+    }
+
+    html[data-theme="newyear"] {
+      --outer-bg: #070812;
+      --bg: #0D0F21;
+      --surface: #171A36;
+      --surface-var: #22274D;
+      --widget-bg: linear-gradient(145deg, #1D2147 0%, #10132C 60%, #2B1F3D 100%);
+      --border: rgba(253, 224, 71, 0.36);
+      --text: #FEFCE8;
+      --text-muted: #A5ACC9;
+      --accent: #FDE047;
+      --on-accent: #181404;
+      --widget-glow: 0 12px 36px -4px rgba(253, 224, 71, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--outer-bg);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease;
+    }
+
+    .app-shell {
+      background-color: var(--bg);
+      color: var(--text);
+      border-color: var(--border);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .surface-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .widget-surface {
+      background: var(--widget-bg);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--widget-glow);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .surface-var { background-color: var(--surface-var); }
+    .text-main { color: var(--text); }
+    .text-muted { color: var(--text-muted); }
+    .text-accent { color: var(--accent); }
+    .bg-accent { background-color: var(--accent); color: var(--on-accent); }
+
+    /* =========================================================================
+       WIDGET CONTENT & ALARM ANIMATIONS
+       ========================================================================= */
+    @keyframes taskInUp {
+      0% { opacity: 0; transform: translateY(26px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes taskOutUp {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-26px); }
+    }
+    @keyframes categoryFadeIn {
+      0% { opacity: 0; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes alarmPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.28); }
+      50% { transform: scale(1.07); box-shadow: 0 0 0 14px rgba(255,255,255,0); }
+    }
+
+    .anim-task-in { animation: taskInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-task-out { animation: taskOutUp 0.35s cubic-bezier(0.55, 0, 1, 0.45) forwards; }
+    .anim-cat-in { animation: categoryFadeIn 0.38s ease-out forwards; }
+    .anim-alarm-pulse { animation: alarmPulse 1.4s infinite; }
+
+    /* =========================================================================
+       POP-OUT SCENERY ANIMATIONS (BASE + FESTIVAL)
+       ========================================================================= */
+    @keyframes swayVine { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+    @keyframes swayVineAlt { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-6deg); } }
+    @keyframes swayTree { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2deg); } }
+    @keyframes swayBush { 0%, 100% { transform: rotate(-2.5deg) scale(1); } 50% { transform: rotate(2.5deg) scale(1.03); } }
+    @keyframes fireflyFloat {
+      0% { transform: translate(0, 0) scale(0.8); opacity: 0.3; }
+      35% { transform: translate(10px, -14px) scale(1.25); opacity: 1; }
+      70% { transform: translate(-8px, -22px) scale(0.95); opacity: 0.75; }
+      100% { transform: translate(0, 0) scale(0.8); opacity: 0.3; }
+    }
+    @keyframes waveFlow { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes bubbleUp {
+      0% { transform: translateY(14px) scale(0.7); opacity: 0; }
+      25% { opacity: 0.85; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-85px) scale(1.15); opacity: 0; }
+    }
+    @keyframes sunGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(251,146,60,0.65)); }
+      50% { transform: scale(1.07); filter: drop-shadow(0 0 22px rgba(251,146,60,0.95)); }
+    }
+    @keyframes spinSlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes cloudFloat { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(10px); } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.25); } }
+    @keyframes bobGentle { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-7px) rotate(6deg); } }
+    @keyframes bobAlt { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(6px) rotate(-7deg); } }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1) rotate(-2deg); opacity: 0.95; }
+      33% { transform: scaleY(1.16) scaleX(0.9) rotate(3deg); opacity: 1; }
+      66% { transform: scaleY(0.92) scaleX(1.08) rotate(-3deg); opacity: 0.88; }
+    }
+    @keyframes snowFall {
+      0% { transform: translateY(-10px) translateX(0px); opacity: 0; }
+      20% { opacity: 0.9; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(110px) translateX(12px); opacity: 0; }
+    }
+    @keyframes fireworkBurst {
+      0% { transform: scale(0.4); opacity: 0.2; }
+      45% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+    @keyframes kiteFly {
+      0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+      50% { transform: translate(6px, -8px) rotate(5deg); }
+    }
+    @keyframes shootingStar {
+      0% { transform: translate(0, 0) scaleX(0.5); opacity: 0; }
+      10% { opacity: 1; }
+      35% { transform: translate(-80px, 40px) scaleX(1.2); opacity: 0; }
+      100% { transform: translate(-80px, 40px); opacity: 0; }
+    }
+
+    .anim-vine { transform-origin: top center; animation: swayVine 4.2s ease-in-out infinite; }
+    .anim-vine-alt { transform-origin: top center; animation: swayVineAlt 5s ease-in-out infinite; }
+    .anim-tree { transform-origin: bottom center; animation: swayTree 6s ease-in-out infinite; }
+    .anim-bush { transform-origin: bottom center; animation: swayBush 4.8s ease-in-out infinite; }
+    .anim-firefly { animation: fireflyFloat 4.6s ease-in-out infinite; }
+    .anim-wave { animation: waveFlow 8s linear infinite; }
+    .anim-wave-slow { animation: waveFlow 13s linear infinite reverse; }
+    .anim-bubble { animation: bubbleUp 5.2s ease-in infinite; }
+    .anim-sun { transform-origin: center; animation: sunGlow 4.4s ease-in-out infinite; }
+    .anim-spin-slow { transform-origin: center; animation: spinSlow 24s linear infinite; }
+    .anim-cloud { animation: cloudFloat 6.5s ease-in-out infinite; }
+    .anim-star { transform-origin: center; animation: twinkle 3s ease-in-out infinite; }
+    .anim-bob { animation: bobGentle 4s ease-in-out infinite; }
+    .anim-bob-alt { animation: bobAlt 4.8s ease-in-out infinite; }
+    .anim-flame { transform-origin: bottom center; animation: flameFlicker 1.2s ease-in-out infinite; }
+    .anim-snow { animation: snowFall 4.8s linear infinite; }
+    .anim-firework { transform-origin: center; animation: fireworkBurst 2.8s ease-out infinite; }
+    .anim-kite { animation: kiteFly 4.5s ease-in-out infinite; }
+    .anim-shoot { animation: shootingStar 5.5s ease-in infinite; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom Switch */
+    .toggle-track {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--surface-var);
+      position: relative;
+      transition: background 0.2s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle-track.active { background: var(--accent); }
+    .toggle-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .toggle-track.active .toggle-thumb { transform: translateX(20px); }
+
+    input[type="time"], input[type="date"], select { color-scheme: dark; }
+    html[data-theme="light"] input[type="time"],
+    html[data-theme="light"] input[type="date"],
+    html[data-theme="light"] select { color-scheme: light; }
+  </style>
+</head>
+<body class="sm:py-6 flex justify-center items-start">
+
+  <!-- Mobile App Container -->
+  <div id="app" class="app-shell w-full max-w-md min-h-screen sm:min-h-[820px] sm:max-h-[880px] sm:rounded-[36px] sm:border sm:shadow-2xl flex flex-col relative overflow-hidden">
+
+    <!-- Top App Bar -->
+    <header class="px-5 pt-4 pb-1.5 flex items-center justify-between gap-2 shrink-0 z-20">
+      <div class="flex items-center gap-2">
+        <div class="w-2.5 h-2.5 rounded-full bg-accent"></div>
+        <span class="font-extrabold tracking-wider text-base">LOOP</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btnScreenToggle" onclick="toggleScreenSim()" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1.5 surface-card transition active:scale-95">
+          <span id="screenDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="screenLabel">Screen: ON</span>
+        </button>
+
+        <button onclick="forceNextCategory()" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold surface-card hover:opacity-90 transition active:scale-95 flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span>Test Next</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Subtle Active Theme & Time/Festival Status Pill -->
+    <div class="px-5 pb-1 flex items-center justify-between shrink-0 z-20">
+      <button onclick="switchTab('settings')" id="activeThemeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold surface-card text-muted hover:text-main transition">
+        <span id="activeThemeIcon">🥭</span>
+        <span id="activeThemeText">Festival Preview: Ugadi</span>
+      </button>
+      <span id="liveClockLabel" class="text-[11px] font-medium text-muted"></span>
+    </div>
+
+    <!-- Scrollable Main Area -->
+    <main class="flex-1 overflow-y-auto no-scrollbar pb-24">
+
+      <!-- ==================== HOME TAB ==================== -->
+      <div id="tab-home">
+        <!-- LIVE 4x2 HOME-SCREEN WIDGET WITH POP-OUT SVG SCENERY -->
+        <section class="px-5 relative z-10" style="margin: 28px 10px 24px 10px; overflow: visible;">
+          <div class="relative w-full h-[172px]" style="overflow: visible;">
+
+            <!-- Layer 1 (z-index: 1): Behind-widget scenery peeking out above/sides -->
+            <div id="widgetSceneryBehind" class="absolute inset-0 pointer-events-none" style="z-index: 1; overflow: visible;"></div>
+
+            <!-- Layer 2 (z-index: 2): The 4x2 Widget Card (ZERO clutter, ZERO buttons inside) -->
+            <div id="loopWidget" class="widget-surface rounded-[24px] p-5 w-full h-full flex flex-col justify-between relative overflow-hidden" style="z-index: 2;">
+              <div id="widgetSceneryInner" class="absolute inset-0 pointer-events-none" style="z-index: 1;"></div>
+
+              <!-- Category Label & Paused Badge -->
+              <div class="flex items-center justify-between relative" style="z-index: 3;">
+                <span id="widgetCategoryLabel" class="text-[11px] font-bold tracking-[0.16em] uppercase text-accent drop-shadow-sm">FESTIVAL WISH</span>
+                <span id="widgetPausedBadge" class="hidden text-[10px] font-medium text-muted bg-black/35 px-2 py-0.5 rounded-full backdrop-blur-sm">Paused (Screen Off)</span>
+              </div>
+
+              <!-- Single-Focus Content Area -->
+              <div id="widgetContentArea" class="flex-1 flex items-center overflow-hidden relative mt-1" style="z-index: 3;"></div>
+            </div>
+
+            <!-- Layer 3 (z-index: 5): Foreground pop-out scenery overlapping borders & corners -->
+            <div id="widgetSceneryFront" class="absolute inset-0 pointer-events-none" style="z-index: 5; overflow: visible;"></div>
+
+          </div>
+        </section>
+
+        <!-- Pending Tasks Section -->
+        <div class="px-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold tracking-wider uppercase text-muted">
+              Pending Tasks <span id="pendingCountBadge" class="text-accent ml-1">0</span>
+            </h2>
+            <button onclick="openAddTaskModal()" class="px-3.5 py-2 rounded-full text-xs font-bold bg-accent shadow-md active:scale-95 transition flex items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              Quick Task
+            </button>
+          </div>
+
+          <div id="taskListContainer" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- ==================== CALENDAR TAB ==================== -->
+      <div id="tab-calendar" class="hidden px-5 pt-3 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-bold">Calendar</h2>
+          <div class="flex items-center gap-1.5">
+            <button onclick="syncGoogleCalendarDemo()" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold surface-card text-accent active:scale-95 transition flex items-center gap-1">
+              <span>📅</span> G-Cal Sync
+            </button>
+            <button onclick="jumpCalendarToday()" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold surface-card text-main active:scale-95 transition">
+              Today
+            </button>
+          </div>
+        </div>
+
+        <!-- Monthly Calendar Card -->
+        <div class="surface-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <button onclick="shiftCalendarMonth(-1)" class="w-8 h-8 rounded-full surface-var flex items-center justify-center active:scale-90 transition">‹</button>
+            <span id="calendarMonthTitle" class="text-sm font-bold tracking-wide">December 2026</span>
+            <button onclick="shiftCalendarMonth(1)" class="w-8 h-8 rounded-full surface-var flex items-center justify-center active:scale-90 transition">›</button>
+          </div>
+
+          <!-- Weekday Headers -->
+          <div class="grid grid-cols-7 text-center text-[10px] font-bold uppercase text-muted">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+
+          <!-- Days Grid -->
+          <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1"></div>
+
+          <!-- Legend -->
+          <div class="flex items-center justify-center gap-4 pt-1 text-[10px] text-muted border-t border-[var(--border)]">
+            <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span> Task</span>
+            <span class="flex items-center gap-1"><span class="text-amber-400">★</span> Festival</span>
+            <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span> Bday / Event</span>
+          </div>
+        </div>
+
+        <!-- Selected Date Details -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 id="selectedDateHeading" class="text-sm font-bold">Selected Date</h3>
+            <div class="flex items-center gap-2.5">
+              <button onclick="openAddBirthdayModal(selectedCalendarDate)" class="text-[11px] font-semibold text-pink-400 hover:underline">
+                + Birthday
+              </button>
+              <button onclick="openAddFestivalModal(selectedCalendarDate)" class="text-[11px] font-semibold text-accent hover:underline">
+                + Festival / Event
+              </button>
+            </div>
+          </div>
+
+          <div id="selectedDateFestivalBox" class="hidden"></div>
+          <div id="selectedDateEventsList" class="space-y-2"></div>
+          <div id="selectedDateTasksList" class="space-y-2"></div>
+
+          <button onclick="openAddTaskModal(selectedCalendarDate)" id="btnAddTaskForDate" class="w-full py-3 rounded-2xl text-xs font-bold bg-accent active:scale-[0.98] transition shadow-md">
+            + Add Task for Selected Date
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== LIBRARY TAB ==================== -->
+      <div id="tab-library" class="hidden px-5 pt-3 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold">Content Library</h2>
+          <div class="flex items-center gap-2">
+            <button onclick="syncRandomOnline()" id="btnSyncOnline" class="px-3 py-1.5 rounded-full text-xs font-semibold surface-card active:scale-95 transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/></svg>
+              Sync
+            </button>
+            <button onclick="openAddContentModal()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-accent active:scale-95 transition">
+              + Custom
+            </button>
+          </div>
+        </div>
+
+        <div id="libraryFilterChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="libraryListContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- ==================== SETTINGS TAB ==================== -->
+      <div id="tab-settings" class="hidden px-5 pt-3 space-y-5 pb-6">
+        <h2 class="text-lg font-bold">Settings & Themes</h2>
+
+        <!-- 1. Festival Theme Automation & Preview -->
+        <div class="surface-card rounded-2xl p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-bold uppercase tracking-wider text-accent">Festival Themes</div>
+            <button onclick="openAddFestivalModal()" class="text-[11px] font-bold text-accent">+ Add Date</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-semibold">Auto Festival Theme</p>
+              <p class="text-xs text-muted">Automatically switches to festive scenery & wishes on festival dates.</p>
+            </div>
+            <div id="toggleAutoFestival" onclick="toggleSetting('autoFestival')" class="toggle-track"><div class="toggle-thumb"></div></div>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold text-muted mb-2">Preview Any Festival</p>
+            <div id="festivalPreviewChips" class="flex gap-1.5 flex-wrap"></div>
+          </div>
+        </div>
+
+        <!-- 2. Automatic Time-of-Day Theme Switching -->
+        <div class="surface-card rounded-2xl p-4 space-y-3.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-accent">Auto Time-of-Day Theme</div>
+
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-semibold">Auto Theme by Time of Day</p>
+              <p class="text-xs text-muted">Changes scenery automatically for Morning, Afternoon, Evening & Night.</p>
+            </div>
+            <div id="toggleAutoTime" onclick="toggleSetting('autoTimeTheme')" class="toggle-track"><div class="toggle-thumb"></div></div>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold text-muted mb-2">Time Simulator (Test Instantly)</p>
+            <div id="timeSimChips" class="flex gap-1.5 flex-wrap"></div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+            <p class="text-xs font-semibold text-muted">Customize Time Slot Themes</p>
+            <div id="timeSlotMappings" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- 3. Manual Theme Picker (All 12 Themes) -->
+        <div class="surface-card rounded-2xl p-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-accent">Manual Theme Picker (All 12)</div>
+          <div id="themePickerGrid" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- 4. Widget Customization -->
+        <div class="surface-card rounded-2xl p-4 space-y-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-accent">Widget Customization</div>
+
+          <div>
+            <p class="text-sm font-semibold mb-2">Accent Color</p>
+            <div id="accentSwatches" class="flex items-center gap-2.5 flex-wrap"></div>
+          </div>
+
+          <div>
+            <p class="text-sm font-semibold mb-2">Widget Text Size</p>
+            <div id="textSizeChips" class="flex gap-2"></div>
+          </div>
+
+          <div>
+            <p class="text-sm font-semibold mb-1">To-Do Upward Scroll Speed</p>
+            <div id="scrollSpeedChips" class="flex gap-2"></div>
+          </div>
+        </div>
+
+        <!-- 5. Rotation & Battery -->
+        <div class="surface-card rounded-2xl p-4 space-y-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-accent">Rotation & Battery</div>
+
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-semibold">Rotate only when screen is on</p>
+              <p class="text-xs text-muted">Pauses rotation when Screen Simulator is OFF.</p>
+            </div>
+            <div id="toggleScreenOnOnly" onclick="toggleSetting('screenOnOnly')" class="toggle-track"><div class="toggle-thumb"></div></div>
+          </div>
+
+          <div>
+            <p class="text-sm font-semibold mb-1">Category Rotation Interval</p>
+            <div id="categoryIntervalChips" class="flex gap-2"></div>
+          </div>
+        </div>
+
+        <!-- 6. Active Categories -->
+        <div class="surface-card rounded-2xl p-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-accent">Active Categories</div>
+          <div id="categoryTogglesList" class="space-y-3"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- 4-Tab Bottom Navigation Bar -->
+    <nav class="absolute bottom-0 inset-x-0 surface-card border-t border-x-0 border-b-0 px-3 py-2 flex items-center justify-around z-20">
+      <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center gap-1 py-1 px-3 rounded-2xl transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="text-[10px] font-semibold">Home</span>
+      </button>
+      <button onclick="switchTab('calendar')" id="nav-calendar" class="flex flex-col items-center gap-1 py-1 px-3 rounded-2xl transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] font-semibold">Calendar</span>
+      </button>
+      <button onclick="switchTab('library')" id="nav-library" class="flex flex-col items-center gap-1 py-1 px-3 rounded-2xl transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        <span class="text-[10px] font-semibold">Library</span>
+      </button>
+      <button onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center gap-1 py-1 px-3 rounded-2xl transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span class="text-[10px] font-semibold">Settings</span>
+      </button>
+    </nav>
+
+    <!-- ==================== QUICK-ADD TASK MODAL ==================== -->
+    <div id="addTaskModal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="surface-card w-full max-w-md max-h-[90vh] overflow-y-auto no-scrollbar rounded-t-[28px] sm:rounded-[28px] p-6 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold">New Task</h3>
+          <button onclick="closeAddTaskModal()" class="text-muted hover:text-main p-1 text-lg">✕</button>
+        </div>
+
+        <input id="taskTitleInput" type="text" placeholder="What needs to get done?" class="w-full px-4 py-3 rounded-xl surface-var text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+
+        <!-- Due Date & Priority Row -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <p class="text-xs font-semibold text-muted mb-1.5">Calendar Date</p>
+            <input id="taskDateInput" type="date" class="w-full px-3 py-2 rounded-xl surface-var text-xs font-semibold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-muted mb-1.5">Priority</p>
+            <div class="flex gap-1" id="priorityChips">
+              <button type="button" onclick="selectPriority('High')" data-p="High" class="flex-1 py-2 rounded-xl text-[11px] font-semibold surface-var">High</button>
+              <button type="button" onclick="selectPriority('Medium')" data-p="Medium" class="flex-1 py-2 rounded-xl text-[11px] font-semibold bg-accent">Med</button>
+              <button type="button" onclick="selectPriority('Low')" data-p="Low" class="flex-1 py-2 rounded-xl text-[11px] font-semibold surface-var">Low</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Set Reminder Alarm Toggle -->
+        <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-base">⏰</span>
+            <span class="text-sm font-semibold">Set Reminder Alarm</span>
+          </div>
+          <div id="toggleTaskAlarm" onclick="toggleTaskAlarmSection()" class="toggle-track"><div class="toggle-thumb"></div></div>
+        </div>
+
+        <!-- Customizable Alarm Settings -->
+        <div id="alarmConfigSection" class="hidden space-y-3.5 pt-1">
+          <!-- Presets & Exact Time -->
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-muted">When should it ring?</p>
+            <div id="alarmPresetChips" class="flex gap-1.5 flex-wrap">
+              <button type="button" onclick="selectAlarmPreset(1)" data-m="1" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-accent">In 1m</button>
+              <button type="button" onclick="selectAlarmPreset(15)" data-m="15" class="px-3 py-1.5 rounded-full text-xs font-semibold surface-var">15m</button>
+              <button type="button" onclick="selectAlarmPreset(30)" data-m="30" class="px-3 py-1.5 rounded-full text-xs font-semibold surface-var">30m</button>
+              <button type="button" onclick="selectAlarmPreset(60)" data-m="60" class="px-3 py-1.5 rounded-full text-xs font-semibold surface-var">1h</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-muted">Or exact time:</span>
+              <input id="alarmExactTimeInput" type="time" onchange="onExactTimePicked(this.value)" class="px-3 py-1.5 rounded-xl surface-var text-xs font-semibold outline-none" />
+            </div>
+          </div>
+
+          <!-- Alarm Tone + Live Preview -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold text-muted">Alarm Tone</p>
+              <button type="button" onclick="previewSelectedAlarmSound()" class="text-[11px] font-bold text-accent">▶ Preview</button>
+            </div>
+            <div id="alarmSoundChips" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <!-- Repeat & Snooze -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <p class="text-xs font-semibold text-muted mb-1.5">Repeat</p>
+              <div id="alarmRepeatChips" class="flex gap-1 flex-wrap"></div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-muted mb-1.5">Snooze</p>
+              <div id="alarmSnoozeChips" class="flex gap-1 flex-wrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="saveTask()" class="w-full py-3 rounded-xl font-bold text-sm bg-accent active:scale-[0.98] transition shadow-md">
+          Add to LOOP
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== ADD CUSTOM FESTIVAL / EVENT MODAL ==================== -->
+    <div id="addFestivalModal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="surface-card w-full max-w-md rounded-t-[28px] sm:rounded-[28px] p-6 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold">Mark Festival / Event</h3>
+          <button onclick="closeAddFestivalModal()" class="text-muted hover:text-main p-1 text-lg">✕</button>
+        </div>
+
+        <input id="festivalNameInput" type="text" placeholder="Festival or Event name (e.g., Ugadi, Anniversary)" class="w-full px-4 py-3 rounded-xl surface-var text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+        <input id="festivalWishInput" type="text" placeholder="Custom wish message (optional)" class="w-full px-4 py-3 rounded-xl surface-var text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <p class="text-xs font-semibold text-muted mb-1.5">Date</p>
+            <input id="festivalDateInput" type="date" class="w-full px-3 py-2.5 rounded-xl surface-var text-xs font-semibold outline-none" />
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-muted mb-1.5">Festival Theme</p>
+            <select id="festivalThemeSelect" class="w-full px-3 py-2.5 rounded-xl surface-var text-xs font-semibold outline-none">
+              <option value="ugadi">🥭 Ugadi</option>
+              <option value="diwali">🪔 Diwali</option>
+              <option value="holi">🌈 Holi</option>
+              <option value="sankranti">🪁 Sankranti</option>
+              <option value="christmas">🎄 Christmas</option>
+              <option value="newyear">🎆 New Year</option>
+              <option value="colorful">✨ Colorful</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="saveCustomFestival()" class="w-full py-3 rounded-xl font-bold text-sm bg-accent active:scale-[0.98] transition">
+          Save Festival / Event
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== ADD BIRTHDAY MODAL ==================== -->
+    <div id="addBirthdayModal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="surface-card w-full max-w-md rounded-t-[28px] sm:rounded-[28px] p-6 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold">Add Birthday 🎂</h3>
+          <button onclick="closeAddBirthdayModal()" class="text-muted hover:text-main p-1 text-lg">✕</button>
+        </div>
+
+        <input id="birthdayNameInput" type="text" placeholder="Person's name (e.g., Arjun)" class="w-full px-4 py-3 rounded-xl surface-var text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+        <input id="birthdayWishInput" type="text" placeholder="Custom birthday wish (optional)" class="w-full px-4 py-3 rounded-xl surface-var text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+
+        <div>
+          <p class="text-xs font-semibold text-muted mb-1.5">Birthday Date</p>
+          <input id="birthdayDateInput" type="date" class="w-full px-3 py-2.5 rounded-xl surface-var text-xs font-semibold outline-none" />
+        </div>
+
+        <button onclick="saveBirthday()" class="w-full py-3 rounded-xl font-bold text-sm bg-accent active:scale-[0.98] transition">
+          Save Birthday
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== RINGING ALARM MODAL ==================== -->
+    <div id="ringingAlarmModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-5">
+      <div class="surface-card w-full max-w-xs rounded-[30px] p-6 text-center space-y-5 shadow-2xl border-2" style="border-color: var(--accent);">
+        <div class="w-16 h-16 rounded-full bg-accent mx-auto flex items-center justify-center text-2xl anim-alarm-pulse">
+          ⏰
+        </div>
+        <div class="space-y-1">
+          <p class="text-xs font-bold uppercase tracking-widest text-accent">LOOP Reminder</p>
+          <h3 id="ringingTaskTitle" class="text-lg font-extrabold leading-snug">Task Title</h3>
+          <p id="ringingAlarmMeta" class="text-xs text-muted">Gentle Chime · Once</p>
+        </div>
+        <div class="flex gap-2.5 pt-1">
+          <button onclick="snoozeRingingAlarm()" id="btnSnoozeAlarm" class="flex-1 py-3 rounded-xl text-xs font-bold surface-var active:scale-95 transition">
+            Snooze 5m
+          </button>
+          <button onclick="dismissRingingAlarm()" class="flex-1 py-3 rounded-xl text-xs font-bold bg-accent active:scale-95 transition">
+            Dismiss
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ADD CUSTOM CONTENT MODAL ==================== -->
+    <div id="addContentModal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="surface-card w-full max-w-md rounded-t-[28px] sm:rounded-[28px] p-6 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 id="addContentModalTitle" class="text-lg font-bold">Add Custom Item</h3>
+          <button onclick="closeAddContentModal()" class="text-muted hover:text-main p-1 text-lg">✕</button>
+        </div>
+
+        <input id="customPrimaryInput" type="text" placeholder="Main text / Word / Emoji / Quote" class="w-full px-4 py-3 rounded-xl surface-var text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+        <input id="customSecondaryInput" type="text" placeholder="Meaning / Author / Caption" class="w-full px-4 py-3 rounded-xl surface-var text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+        <input id="customTertiaryInput" type="text" placeholder="Pronunciation or Image URL (optional)" class="w-full px-4 py-3 rounded-xl surface-var text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+
+        <button onclick="saveCustomContent()" class="w-full py-3 rounded-xl font-bold text-sm bg-accent active:scale-[0.98] transition">
+          Save to Library
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none space-y-2"></div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, 12 THEMES, BUILT-IN FESTIVALS & STARTER PACK
+    // =========================================================================
+    const STORAGE_KEY = 'loop_v6';
+    const CATEGORY_ORDER = ['TODO', 'WORD', 'FACT', 'FUN', 'QUOTE', 'PHRASE'];
+    const ALARM_SOUNDS = ['Gentle Chime', 'Zen Bell', 'Digital Beep', 'Upbeat Pulse'];
+    const ALARM_REPEATS = ['Once', 'Daily', 'Weekdays'];
+    const ALARM_SNOOZES = [5, 10, 15];
+
+    const ALL_THEMES = [
+      { id: 'forest',    name: 'Forest',    icon: '🌲', accent: '#6EE7B7', isFestival: false, preview: 'linear-gradient(135deg,#0B1610,#166534)' },
+      { id: 'ocean',     name: 'Ocean',     icon: '🌊', accent: '#38BDF8', isFestival: false, preview: 'linear-gradient(135deg,#081322,#0284C7)' },
+      { id: 'sunset',    name: 'Sunset',    icon: '🌅', accent: '#FB923C', isFestival: false, preview: 'linear-gradient(135deg,#3B193E,#F97316)' },
+      { id: 'midnight',  name: 'Midnight',  icon: '🌙', accent: '#8AB4F8', isFestival: false, preview: 'linear-gradient(135deg,#0D1017,#25324D)' },
+      { id: 'colorful',  name: 'Colorful',  icon: '🎨', accent: '#F472B6', isFestival: false, preview: 'linear-gradient(135deg,#EC4899,#8B5CF6,#3B82F6)' },
+      { id: 'light',     name: 'Light',     icon: '☀️', accent: '#2563EB', isFestival: false, preview: 'linear-gradient(135deg,#FFFFFF,#DBEAFE)' },
+      { id: 'ugadi',     name: 'Ugadi',     icon: '🥭', accent: '#F5B700', isFestival: true,  preview: 'linear-gradient(135deg,#1A3622,#F5B700,#E91E63)' },
+      { id: 'diwali',    name: 'Diwali',    icon: '🪔', accent: '#FBBF24', isFestival: true,  preview: 'linear-gradient(135deg,#451A03,#F59E0B)' },
+      { id: 'holi',      name: 'Holi',      icon: '🌈', accent: '#EC4899', isFestival: true,  preview: 'linear-gradient(135deg,#EC4899,#FACC15,#06B6D4)' },
+      { id: 'sankranti', name: 'Sankranti', icon: '🪁', accent: '#FACC15', isFestival: true,  preview: 'linear-gradient(135deg,#0C4A6E,#FACC15)' },
+      { id: 'christmas', name: 'Christmas', icon: '🎄', accent: '#F87171', isFestival: true,  preview: 'linear-gradient(135deg,#14532D,#DC2626)' },
+      { id: 'newyear',   name: 'New Year',  icon: '🎆', accent: '#FDE047', isFestival: true,  preview: 'linear-gradient(135deg,#1E1B4B,#EAB308)' }
+    ];
+
+    const FESTIVAL_WISHES = {
+      ugadi:     { title: 'Happy Ugadi! 🥭🌿', subtitle: 'May this new year bring sweet moments, good health & prosperity.' },
+      diwali:    { title: 'Happy Diwali! 🪔✨', subtitle: 'Wishing you a festival of lights filled with warmth and joy.' },
+      holi:      { title: 'Happy Holi! 🌈🎨', subtitle: 'May your days be painted with vibrant colors and happiness.' },
+      sankranti: { title: 'Happy Sankranti! 🪁☀️', subtitle: 'May your spirits soar high like kites in the harvest sky.' },
+      christmas: { title: 'Merry Christmas! 🎄❄️', subtitle: 'Wishing you peace, warmth, and magical holiday moments.' },
+      newyear:   { title: 'Happy New Year! 🎆🥂', subtitle: 'Here is to fresh beginnings, bold goals, and bright days ahead.' }
+    };
+
+    const MORNING_WISHES = [
+      'A fresh morning, a clean slate. Make today count!',
+      'Rise and shine — small steps today build big wins.',
+      'Good energy only. Have a calm and productive day ahead!'
+    ];
+
+    const ACCENTS = ['#F5B700', '#6EE7B7', '#8AB4F8', '#F472B6', '#FB923C', '#38BDF8', '#F87171', '#C084FC'];
+
+    const BUILTIN_FESTIVALS = [
+      { date: '2026-01-01', name: 'New Year’s Day', theme: 'newyear', icon: '🎆' },
+      { date: '2026-01-14', name: 'Makar Sankranti', theme: 'sankranti', icon: '🪁' },
+      { date: '2026-03-04', name: 'Holi', theme: 'holi', icon: '🌈' },
+      { date: '2026-03-19', name: 'Ugadi', theme: 'ugadi', icon: '🥭' },
+      { date: '2026-08-15', name: 'Independence Day', theme: 'colorful', icon: '🇮🇳' },
+      { date: '2026-10-20', name: 'Dussehra', theme: 'diwali', icon: '🏹' },
+      { date: '2026-11-08', name: 'Diwali', theme: 'diwali', icon: '🪔' },
+      { date: '2026-12-25', name: 'Christmas', theme: 'christmas', icon: '🎄' },
+      { date: '2027-01-01', name: 'New Year 2027', theme: 'newyear', icon: '🎆' },
+      { date: '2027-01-14', name: 'Makar Sankranti', theme: 'sankranti', icon: '🪁' },
+      { date: '2027-03-24', name: 'Holi', theme: 'holi', icon: '🌈' },
+      { date: '2027-04-07', name: 'Ugadi', theme: 'ugadi', icon: '🥭' },
+      { date: '2027-12-25', name: 'Christmas', theme: 'christmas', icon: '🎄' }
+    ];
+
+    const STARTER_CONTENT = [
+      { id: 101, category: 'WORD', primary: 'Sonder', secondary: 'The realization that every passerby has a life as vivid and complex as your own.', tertiary: '/ˈsɒndər/ · noun', fav: true },
+      { id: 102, category: 'WORD', primary: 'Ephemeral', secondary: 'Lasting for a very short time.', tertiary: '/ɪˈfɛmərəl/ · adj', fav: false },
+      { id: 103, category: 'WORD', primary: 'Apricity', secondary: 'The warmth of the sun in winter.', tertiary: '/əˈprɪsɪti/ · noun', fav: false },
+      { id: 201, category: 'FACT', primary: 'Octopuses have three hearts.', secondary: 'Two pump blood to the gills, while the third pumps it to the rest of the body.', tertiary: '', fav: true },
+      { id: 202, category: 'FACT', primary: 'Honey never spoils.', secondary: 'Edible 3,000-year-old honey has been found inside ancient Egyptian tombs.', tertiary: '', fav: false },
+      { id: 203, category: 'FACT', primary: 'A day on Venus is longer than its year.', secondary: 'Venus takes 243 Earth days to rotate once, but only 225 days to orbit the Sun.', tertiary: '', fav: false },
+      { id: 301, category: 'FUN', primary: '😎', secondary: 'My brain has 47 tabs open and I have no idea where the music is coming from.', tertiary: '', fav: true },
+      { id: 302, category: 'FUN', primary: '☕', secondary: 'Running on coffee, vibes, and questionable decisions.', tertiary: '', fav: false },
+      { id: 303, category: 'FUN', primary: '🫠', secondary: 'Me pretending to be productive while reorganizing my to-do list.', tertiary: '', fav: false },
+      { id: 401, category: 'QUOTE', primary: 'Small consistent steps beat occasional bursts of intensity.', secondary: 'LOOP Daily', tertiary: '', fav: true },
+      { id: 402, category: 'QUOTE', primary: 'Simplicity is the ultimate sophistication.', secondary: 'Leonardo da Vinci', tertiary: '', fav: false },
+      { id: 501, category: 'PHRASE', primary: 'Break the ice', secondary: 'To say or do something to relieve tension and start a conversation.', tertiary: '', fav: true },
+      { id: 502, category: 'PHRASE', primary: 'Hit the ground running', secondary: 'To start something with immediate energy and effectiveness.', tertiary: '', fav: false }
+    ];
+
+    const EXTRA_ONLINE_POOL = [
+      { category: 'WORD', primary: 'Vellichor', secondary: 'The strange wistfulness of used bookstores.', tertiary: '/ˈvɛlɪkɔːr/ · noun' },
+      { category: 'FACT', primary: 'Sharks are older than trees.', secondary: 'Sharks have existed for over 400 million years, predating trees by ~50 million years.', tertiary: '' },
+      { category: 'FUN', primary: '🦉', secondary: 'Night owl energy: suddenly motivated to fix my entire life at 1:00 AM.', tertiary: '' },
+      { category: 'QUOTE', primary: 'Done is better than perfect.', secondary: 'Sheryl Sandberg', tertiary: '' },
+      { category: 'PHRASE', primary: 'Bite the bullet', secondary: 'To endure a difficult situation with courage.', tertiary: '' }
+    ];
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    const DEFAULT_STATE = {
+      tasks: [
+        { id: 1, title: 'Review project milestones', priority: 'High', date: getTodayStr(), completed: false, alarm: null },
+        { id: 2, title: 'Drink a glass of water', priority: 'Medium', date: getTodayStr(), completed: false, alarm: null },
+        { id: 3, title: 'Buy holiday gifts', priority: 'Low', date: '2026-12-25', completed: false, alarm: null }
+      ],
+      content: STARTER_CONTENT,
+      customFestivals: [],
+      calendarEvents: [],
+      settings: {
+        manualTheme: 'ugadi',
+        autoTimeTheme: true,
+        autoFestival: true,
+        timeSimulator: 'real',
+        festivalPreview: 'ugadi',
+        timeSlotThemes: {
+          morning: 'forest',
+          afternoon: 'ocean',
+          evening: 'sunset',
+          night: 'midnight'
+        },
+        customAccent: null,
+        textSize: 'Normal',
+        todoScrollSec: 5,
+        categoryIntervalSec: 15,
+        screenOnOnly: true,
+        enabledCategories: [...CATEGORY_ORDER]
+      }
+    };
+
+    let state = loadState();
+    let activeTab = 'home';
+    let libraryFilter = 'WORD';
+    let screenIsOn = true;
+
+    const nowInit = new Date();
+    let calViewYear = nowInit.getFullYear();
+    let calViewMonth = nowInit.getMonth();
+    let selectedCalendarDate = getTodayStr();
+
+    let currentCategory = 'WISH';
+    let currentTodoIndex = 0;
+    let categoryItemPointers = { WORD: 0, FACT: 0, FUN: 0, QUOTE: 0, PHRASE: 0 };
+    let todoTimer = null;
+    let categoryTimer = null;
+
+    // Quick-add task modal state
+    let newTaskPriority = 'Medium';
+    let newAlarmEnabled = false;
+    let newAlarmPresetMins = 1;
+    let newAlarmExactTime = '';
+    let newAlarmSound = 'Gentle Chime';
+    let newAlarmRepeat = 'Once';
+    let newAlarmSnooze = 5;
+
+    // Ringing alarm state
+    let ringingTaskId = null;
+    let ringingSoundLoop = null;
+    let audioCtx = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          tasks: parsed.tasks || DEFAULT_STATE.tasks,
+          content: parsed.content && parsed.content.length ? parsed.content : STARTER_CONTENT,
+          customFestivals: parsed.customFestivals || [],
+          calendarEvents: parsed.calendarEvents || [],
+          settings: {
+            ...DEFAULT_STATE.settings,
+            ...(parsed.settings || {}),
+            timeSlotThemes: {
+              ...DEFAULT_STATE.settings.timeSlotThemes,
+              ...((parsed.settings && parsed.settings.timeSlotThemes) || {})
+            }
+          }
+        };
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function getAllFestivals() {
+      return [...BUILTIN_FESTIVALS, ...(state.customFestivals || [])];
+    }
+
+    // =========================================================================
+    // 2. TIME-OF-DAY & FESTIVAL THEME RESOLUTION
+    // =========================================================================
+    function getCurrentTimeSlot() {
+      if (state.settings.timeSimulator && state.settings.timeSimulator !== 'real') {
+        return state.settings.timeSimulator;
+      }
+      const hr = new Date().getHours();
+      if (hr >= 5 && hr < 12) return 'morning';
+      if (hr >= 12 && hr < 17) return 'afternoon';
+      if (hr >= 17 && hr < 20) return 'evening';
+      return 'night';
+    }
+
+    function resolveActiveTheme() {
+      const s = state.settings;
+      if (s.festivalPreview && s.festivalPreview !== 'none') {
+        const t = ALL_THEMES.find(x => x.id === s.festivalPreview) || ALL_THEMES[6];
+        return { themeId: t.id, icon: t.icon, label: `Festival Preview: ${t.name}` };
+      }
+      if (s.autoFestival) {
+        const todayFest = getAllFestivals().find(f => f.date === getTodayStr());
+        if (todayFest) {
+          const t = ALL_THEMES.find(x => x.id === todayFest.theme) || ALL_THEMES[6];
+          return { themeId: t.id, icon: todayFest.icon || t.icon, label: `Festival: ${todayFest.name}` };
+        }
+      }
+      if (s.autoTimeTheme) {
+        const slot = getCurrentTimeSlot();
+        const themeId = s.timeSlotThemes[slot] || 'forest';
+        const t = ALL_THEMES.find(x => x.id === themeId) || ALL_THEMES[0];
+        const slotName = slot.charAt(0).toUpperCase() + slot.slice(1);
+        const prefix = s.timeSimulator !== 'real' ? 'Simulated' : 'Auto';
+        return { themeId: t.id, icon: t.icon, label: `${prefix}: ${slotName} · ${t.name}` };
+      }
+      const t = ALL_THEMES.find(x => x.id === s.manualTheme) || ALL_THEMES[0];
+      return { themeId: t.id, icon: t.icon, label: `Manual: ${t.name}` };
+    }
+
+    function applyThemeAndAccent() {
+      const resolved = resolveActiveTheme();
+      document.documentElement.setAttribute('data-theme', resolved.themeId);
+
+      const themeObj = ALL_THEMES.find(t => t.id === resolved.themeId);
+      const accent = state.settings.customAccent || (themeObj ? themeObj.accent : '#F5B700');
+      document.documentElement.style.setProperty('--accent', accent);
+
+      const iconEl = document.getElementById('activeThemeIcon');
+      const textEl = document.getElementById('activeThemeText');
+      if (iconEl) iconEl.textContent = resolved.icon;
+      if (textEl) textEl.textContent = resolved.label;
+
+      renderWidgetScenery(resolved.themeId);
+    }
+
+    // =========================================================================
+    // 3. POP-OUT SVG SCENERY FOR ALL 12 THEMES (6 BASE + 6 FESTIVALS)
+    // =========================================================================
+    function renderWidgetScenery(themeId) {
+      const behind = document.getElementById('widgetSceneryBehind');
+      const inner = document.getElementById('widgetSceneryInner');
+      const front = document.getElementById('widgetSceneryFront');
+      if (!behind || !inner || !front) return;
+
+      if (themeId === 'ugadi') {
+        behind.innerHTML = `
+          <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-52 h-16 rounded-full opacity-35 blur-2xl" style="background:linear-gradient(90deg,#4CAF50,#F5B700,#E91E63);"></div>
+        `;
+        inner.innerHTML = `
+          <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 15% 15%, rgba(255,152,0,0.32), transparent 55%), radial-gradient(circle at 85% 90%, rgba(233,30,99,0.25), transparent 55%);"></div>
+        `;
+        front.innerHTML = `
+          <!-- Mango-Leaf Toran (Mamidi Aakulu) across top edge -->
+          <svg class="absolute -top-3.5 inset-x-0 w-full h-12 drop-shadow-md" viewBox="0 0 320 48" preserveAspectRatio="none" fill="none">
+            <path d="M12 6 Q160 18 308 6" stroke="#F5B700" stroke-width="2.5" fill="none"/>
+            <g class="anim-vine">
+              <path d="M44 10 C38 22, 40 34, 46 42 C52 34, 54 22, 44 10 Z" fill="#2E7D32"/>
+              <path d="M44 10 L46 39" stroke="#81C784" stroke-width="1" opacity="0.7"/>
+            </g>
+            <g class="anim-vine-alt">
+              <path d="M88 12 C82 24, 84 36, 90 44 C96 36, 98 24, 88 12 Z" fill="#4CAF50"/>
+              <path d="M88 12 L90 41" stroke="#A5D6A7" stroke-width="1" opacity="0.7"/>
+            </g>
+            <g class="anim-vine">
+              <path d="M134 14 C128 26, 130 38, 136 45 C142 38, 144 26, 134 14 Z" fill="#2E7D32"/>
+              <path d="M134 14 L136 42" stroke="#81C784" stroke-width="1" opacity="0.7"/>
+            </g>
+            <g class="anim-vine-alt">
+              <path d="M186 14 C180 26, 182 38, 188 45 C194 38, 196 26, 186 14 Z" fill="#4CAF50"/>
+              <path d="M186 14 L188 42" stroke="#A5D6A7" stroke-width="1" opacity="0.7"/>
+            </g>
+            <g class="anim-vine">
+              <path d="M232 12 C226 24, 228 36, 234 44 C240 36, 242 24, 232 12 Z" fill="#2E7D32"/>
+              <path d="M232 12 L234 41" stroke="#81C784" stroke-width="1" opacity="0.7"/>
+            </g>
+            <g class="anim-vine-alt">
+              <path d="M276 10 C270 22, 272 34, 278 42 C284 34, 286 22, 276 10 Z" fill="#4CAF50"/>
+              <path d="M276 10 L278 39" stroke="#A5D6A7" stroke-width="1" opacity="0.7"/>
+            </g>
+            <circle cx="66" cy="12" r="4.5" fill="#FF9800"/>
+            <circle cx="111" cy="14" r="4.5" fill="#F5B700"/>
+            <circle cx="160" cy="15" r="5.5" fill="#E91E63"/>
+            <circle cx="209" cy="14" r="4.5" fill="#F5B700"/>
+            <circle cx="254" cy="12" r="4.5" fill="#FF9800"/>
+          </svg>
+          <!-- Top-Left Pop-Out Ripe Golden Mango + Raw Green Mango -->
+          <svg class="absolute -top-6 -left-5 w-20 h-20 anim-bob drop-shadow-lg" viewBox="0 0 80 80" fill="none">
+            <path d="M36 12 Q42 4 50 8" stroke="#5D4037" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="52" cy="14" rx="12" ry="5" transform="rotate(-18 52 14)" fill="#4CAF50"/>
+            <path d="M44 20 C58 22, 64 38, 56 54 C50 64, 38 62, 34 52 C30 40, 34 24, 44 20 Z" fill="#43A047"/>
+            <path d="M28 18 C44 18, 50 36, 42 54 C36 66, 20 66, 16 54 C12 40, 16 20, 28 18 Z" fill="#FF9800"/>
+            <path d="M28 18 C36 18, 42 28, 38 42 C34 30, 26 24, 20 26 C22 21, 25 18, 28 18 Z" fill="#F5B700"/>
+            <ellipse cx="24" cy="34" rx="3" ry="7" transform="rotate(-12 24 34)" fill="#FFF59D" opacity="0.55"/>
+          </svg>
+          <!-- Bottom-Right Pop-Out Brass Kalash & Small Mango -->
+          <svg class="absolute -bottom-4 -right-4 w-20 h-20 anim-bob-alt drop-shadow-lg" viewBox="0 0 80 80" fill="none">
+            <ellipse cx="38" cy="24" rx="10" ry="4.5" transform="rotate(-40 38 24)" fill="#2E7D32"/>
+            <ellipse cx="52" cy="24" rx="10" ry="4.5" transform="rotate(40 52 24)" fill="#4CAF50"/>
+            <circle cx="45" cy="28" r="8" fill="#8D6E63"/>
+            <path d="M32 36 C24 44, 26 62, 45 64 C64 62, 66 44, 58 36 Z" fill="#F5B700"/>
+            <ellipse cx="45" cy="36" rx="13" ry="3.5" fill="#FF9800"/>
+            <circle cx="45" cy="48" r="3" fill="#E91E63"/>
+            <path d="M20 44 C28 44, 32 54, 26 64 C22 70, 14 68, 12 60 C10 52, 14 44, 20 44 Z" fill="#FF9800"/>
+          </svg>
+          <!-- Neem Flower (Vepa Puvvu) & Golden Sparkles -->
+          <svg class="absolute -bottom-3 left-10 w-5 h-5 anim-firefly" viewBox="0 0 24 24" fill="#FFF9C4">
+            <circle cx="12" cy="12" r="3" fill="#F5B700"/>
+            <circle cx="12" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="12" r="2.5"/>
+          </svg>
+          <svg class="absolute top-1/2 -right-3 w-4 h-4 anim-star" viewBox="0 0 24 24" fill="#F5B700"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+          <span class="absolute -top-2 right-12 w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_10px_#F5B700] anim-firefly" style="animation-delay:-1.4s;"></span>
+        `;
+      } else if (themeId === 'forest') {
+        behind.innerHTML = `
+          <svg class="absolute -top-11 right-4 w-28 h-24 anim-tree drop-shadow-lg" viewBox="0 0 110 96" fill="none">
+            <polygon points="34,12 12,56 56,56" fill="#166534"/>
+            <polygon points="34,28 8,74 60,74" fill="#14532D"/>
+            <rect x="30" y="72" width="8" height="20" rx="2" fill="#4A2E1B"/>
+            <polygon points="74,4 48,54 100,54" fill="#22C55E"/>
+            <polygon points="74,24 44,76 104,76" fill="#15803D"/>
+            <rect x="70" y="74" width="8" height="20" rx="2" fill="#5C3A21"/>
+          </svg>
+          <svg class="absolute -top-8 left-7 w-16 h-16 anim-tree" style="animation-delay: -2s;" viewBox="0 0 64 64" fill="none">
+            <polygon points="32,4 12,44 52,44" fill="#15803D"/>
+            <polygon points="32,18 8,58 56,58" fill="#14532D"/>
+          </svg>
+        `;
+        inner.innerHTML = `
+          <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 80% 10%, rgba(110,231,183,0.35), transparent 55%);"></div>
+        `;
+        front.innerHTML = `
+          <svg class="absolute -top-3 -left-3 w-20 h-28 anim-vine drop-shadow-md" viewBox="0 0 80 112" fill="none">
+            <path d="M14 2 C10 30, 26 52, 16 90" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="8" cy="24" rx="8" ry="4.5" transform="rotate(-25 8 24)" fill="#22C55E"/>
+            <ellipse cx="24" cy="40" rx="8.5" ry="4.5" transform="rotate(28 24 40)" fill="#4ADE80"/>
+            <ellipse cx="10" cy="60" rx="7.5" ry="4" transform="rotate(-24 10 60)" fill="#16A34A"/>
+            <ellipse cx="24" cy="76" rx="7" ry="3.8" transform="rotate(20 24 76)" fill="#86EFAC"/>
+            <path d="M34 0 C40 18, 32 32, 42 52" stroke="#15803D" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="43" cy="20" rx="6.5" ry="3.5" transform="rotate(22 43 20)" fill="#22C55E"/>
+          </svg>
+          <svg class="absolute -top-2 -right-3 w-16 h-24 anim-vine-alt drop-shadow-md" viewBox="0 0 64 96" fill="none">
+            <path d="M50 2 C52 26, 40 44, 48 78" stroke="#16A34A" stroke-width="2.8" stroke-linecap="round"/>
+            <ellipse cx="40" cy="22" rx="7.5" ry="4" transform="rotate(-25 40 22)" fill="#4ADE80"/>
+            <ellipse cx="55" cy="40" rx="7" ry="3.8" transform="rotate(24 55 40)" fill="#22C55E"/>
+            <ellipse cx="39" cy="58" rx="6.5" ry="3.5" transform="rotate(-18 39 58)" fill="#86EFAC"/>
+          </svg>
+          <svg class="absolute -bottom-4 -left-4 w-28 h-16 anim-bush drop-shadow-md" viewBox="0 0 112 64" fill="none">
+            <circle cx="22" cy="44" r="17" fill="#14532D"/>
+            <circle cx="42" cy="46" r="15" fill="#166534"/>
+            <circle cx="60" cy="50" r="11" fill="#15803D"/>
+            <rect x="66" y="46" width="5" height="9" rx="2" fill="#FEF3C7"/>
+            <path d="M60 47 C60 39, 77 39, 77 47 Z" fill="#EF4444"/>
+            <circle cx="65" cy="43" r="1.4" fill="#FFFFFF"/>
+            <circle cx="71" cy="44" r="1.2" fill="#FFFFFF"/>
+          </svg>
+          <svg class="absolute -bottom-4 -right-4 w-24 h-16 anim-bush drop-shadow-md" style="animation-delay: -1.8s;" viewBox="0 0 96 64" fill="none">
+            <circle cx="74" cy="44" r="17" fill="#14532D"/>
+            <circle cx="54" cy="46" r="15" fill="#166534"/>
+            <circle cx="36" cy="50" r="11" fill="#15803D"/>
+          </svg>
+          <span class="absolute -top-3 left-1/3 w-2.5 h-2.5 rounded-full bg-lime-300 shadow-[0_0_12px_#BEF264] anim-firefly"></span>
+          <span class="absolute bottom-3 right-1/3 w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_10px_#FDE047] anim-firefly" style="animation-delay: -1.6s;"></span>
+        `;
+      } else if (themeId === 'midnight') {
+        behind.innerHTML = `<div class="absolute -top-6 right-4 w-28 h-24 rounded-full opacity-35 blur-2xl" style="background:linear-gradient(135deg,#60A5FA,#818CF8);"></div>`;
+        inner.innerHTML = `
+          <div class="absolute inset-0 opacity-35" style="background: radial-gradient(circle at 85% 15%, rgba(138,180,248,0.3), transparent 55%);"></div>
+          <div class="absolute top-6 right-8 w-14 h-0.5 bg-gradient-to-r from-transparent via-sky-200 to-white rounded-full rotate-[-26deg] anim-shoot"></div>
+        `;
+        front.innerHTML = `
+          <svg class="absolute -top-7 -right-4 w-16 h-16 drop-shadow-[0_0_16px_rgba(186,230,253,0.85)] anim-bob" viewBox="0 0 64 64" fill="none">
+            <path d="M40 8 C26 9, 16 21, 17 35 C18 48, 30 57, 44 55 C34 51, 28 42, 29 31 C30 20, 35 13, 40 8 Z" fill="#E0F2FE"/>
+          </svg>
+          <svg class="absolute -top-3 left-10 w-5 h-5 anim-star" viewBox="0 0 24 24" fill="#BAE6FD"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+          <svg class="absolute -bottom-3 -left-2 w-4 h-4 anim-star" style="animation-delay:-1.1s;" viewBox="0 0 24 24" fill="#93C5FD"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+          <svg class="absolute bottom-4 -right-3 w-4 h-4 anim-star" style="animation-delay:-2s;" viewBox="0 0 24 24" fill="#E0E7FF"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+        `;
+      } else if (themeId === 'sunset') {
+        behind.innerHTML = `<div class="absolute -top-9 right-8 w-20 h-20 rounded-full anim-sun" style="background: linear-gradient(180deg, #FEF08A 0%, #FB923C 55%, #EC4899 100%);"></div>`;
+        inner.innerHTML = `
+          <svg class="absolute bottom-0 inset-x-0 w-full h-14 opacity-55" viewBox="0 0 360 56" preserveAspectRatio="none">
+            <path d="M0 56 L70 18 L140 46 L220 14 L300 42 L360 20 V56 Z" fill="#4C1D95" opacity="0.6"/>
+            <path d="M0 56 L50 32 L115 48 L190 26 L270 46 L360 30 V56 Z" fill="#1E1024" opacity="0.85"/>
+          </svg>
+        `;
+        front.innerHTML = `
+          <svg class="absolute -top-4 -left-4 w-24 h-12 anim-cloud drop-shadow-md" viewBox="0 0 96 48" fill="none">
+            <circle cx="28" cy="28" r="14" fill="#F472B6" opacity="0.85"/>
+            <circle cx="48" cy="22" r="17" fill="#FB923C" opacity="0.9"/>
+            <circle cx="68" cy="28" r="13" fill="#C084FC" opacity="0.85"/>
+          </svg>
+          <svg class="absolute -top-5 left-1/2 w-12 h-6 anim-cloud" style="animation-delay:-1.5s;" viewBox="0 0 48 24" fill="none">
+            <path d="M4 14 Q9 8 14 14 Q19 8 24 14" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M26 8 Q30 4 34 8 Q38 4 42 8" stroke="#FDBA74" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg class="absolute -bottom-3 -right-3 w-20 h-24 anim-tree drop-shadow-md" viewBox="0 0 80 96" fill="none">
+            <path d="M56 92 C52 68, 48 48, 42 28" stroke="#1E1024" stroke-width="5" stroke-linecap="round"/>
+            <path d="M42 28 Q22 18 12 32" stroke="#1E1024" stroke-width="4" stroke-linecap="round"/>
+            <path d="M42 28 Q28 10 18 14" stroke="#1E1024" stroke-width="4" stroke-linecap="round"/>
+            <path d="M42 28 Q56 12 72 20" stroke="#1E1024" stroke-width="4" stroke-linecap="round"/>
+            <path d="M42 28 Q62 24 74 38" stroke="#1E1024" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        `;
+      } else if (themeId === 'ocean') {
+        behind.innerHTML = `
+          <svg class="absolute -top-9 right-8 w-16 h-12 anim-bob drop-shadow-md" viewBox="0 0 64 48" fill="none">
+            <path d="M10 38 C16 14, 38 8, 54 22 C46 24, 38 28, 34 38 C32 30, 24 28, 10 38 Z" fill="#38BDF8"/>
+            <path d="M28 16 L33 6 L37 15 Z" fill="#0EA5E9"/>
+          </svg>
+        `;
+        inner.innerHTML = `
+          <div class="absolute bottom-0 left-0 w-[200%] h-11 opacity-40 anim-wave">
+            <svg class="w-full h-full" viewBox="0 0 600 44" preserveAspectRatio="none"><path d="M0 22 Q75 4 150 22 T300 22 T450 22 T600 22 V44 H0 Z" fill="#38BDF8"/></svg>
+          </div>
+          <div class="absolute bottom-0 left-0 w-[200%] h-8 opacity-55 anim-wave-slow">
+            <svg class="w-full h-full" viewBox="0 0 600 44" preserveAspectRatio="none"><path d="M0 20 Q75 36 150 20 T300 20 T450 20 T600 20 V44 H0 Z" fill="#0284C7"/></svg>
+          </div>
+        `;
+        front.innerHTML = `
+          <svg class="absolute -bottom-3 -left-3 w-16 h-20 anim-bush drop-shadow" viewBox="0 0 64 80" fill="none">
+            <path d="M18 76 C12 52, 26 40, 18 16" stroke="#0EA5E9" stroke-width="5" stroke-linecap="round"/>
+            <path d="M30 76 C38 56, 26 46, 36 26" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <svg class="absolute -bottom-3 -right-2 w-10 h-10 anim-bob-alt drop-shadow-md" viewBox="0 0 40 40" fill="none">
+            <path d="M20 4 L24 14 L35 15 L26 22 L29 33 L20 27 L11 33 L14 22 L5 15 L16 14 Z" fill="#FB7185"/>
+          </svg>
+          <span class="absolute bottom-4 left-12 w-3.5 h-3.5 rounded-full border-2 border-sky-200/80 bg-sky-300/25 anim-bubble"></span>
+          <span class="absolute bottom-2 right-16 w-4 h-4 rounded-full border-2 border-cyan-200/80 bg-cyan-300/25 anim-bubble" style="animation-delay:-1.8s;"></span>
+        `;
+      } else if (themeId === 'colorful') {
+        behind.innerHTML = `
+          <div class="absolute -top-6 -left-4 w-20 h-20 rounded-full opacity-45 blur-xl" style="background:#EC4899;"></div>
+          <div class="absolute -bottom-6 -right-4 w-20 h-20 rounded-full opacity-45 blur-xl" style="background:#38BDF8;"></div>
+        `;
+        inner.innerHTML = ``;
+        front.innerHTML = `
+          <svg class="absolute -top-6 -right-3 w-14 h-14 anim-bob drop-shadow-lg" viewBox="0 0 56 56" fill="none"><polygon points="28,4 52,48 4,48" fill="#FACC15"/></svg>
+          <div class="absolute -top-4 -left-3 w-9 h-9 rounded-full border-[5px] border-cyan-400 anim-bob-alt shadow-[0_0_14px_rgba(34,211,238,0.7)]"></div>
+          <div class="absolute -bottom-3 right-10 w-12 h-4 rounded-full bg-gradient-to-r from-pink-500 to-amber-400 rotate-[-14deg] anim-bob shadow-md"></div>
+          <svg class="absolute -bottom-3 -left-2 w-7 h-7 anim-star" viewBox="0 0 24 24" fill="#F472B6"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+        `;
+      } else if (themeId === 'light') {
+        behind.innerHTML = `
+          <div class="absolute -top-8 right-6 w-16 h-16 flex items-center justify-center">
+            <svg class="w-16 h-16 anim-spin-slow" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="14" fill="#FBBF24"/>
+              <g stroke="#FDE047" stroke-width="3" stroke-linecap="round">
+                <line x1="32" y1="4" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="60"/>
+                <line x1="4" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="60" y2="32"/>
+                <line x1="12" y1="12" x2="18" y2="18"/><line x1="46" y1="46" x2="52" y2="52"/>
+                <line x1="52" y1="12" x2="46" y2="18"/><line x1="18" y1="46" x2="12" y2="52"/>
+              </g>
+            </svg>
+          </div>
+        `;
+        inner.innerHTML = `<div class="absolute -top-8 -right-8 w-28 h-28 rounded-full opacity-40 blur-xl" style="background:#93C5FD;"></div>`;
+        front.innerHTML = `
+          <svg class="absolute -top-5 -left-3 w-24 h-14 anim-cloud drop-shadow-md" viewBox="0 0 96 56" fill="none">
+            <circle cx="32" cy="32" r="16" fill="#FFFFFF"/><circle cx="54" cy="26" r="19" fill="#FFFFFF"/><circle cx="74" cy="34" r="14" fill="#FFFFFF"/>
+            <rect x="28" y="32" width="48" height="16" rx="8" fill="#FFFFFF"/>
+          </svg>
+          <svg class="absolute -bottom-4 -right-3 w-20 h-12 anim-cloud drop-shadow-md" style="animation-delay:-3s;" viewBox="0 0 80 48" fill="none">
+            <circle cx="24" cy="28" r="13" fill="#FFFFFF"/><circle cx="42" cy="24" r="16" fill="#FFFFFF"/><circle cx="60" cy="28" r="12" fill="#FFFFFF"/>
+            <rect x="20" y="28" width="42" height="12" rx="6" fill="#FFFFFF"/>
+          </svg>
+        `;
+      } else if (themeId === 'diwali') {
+        behind.innerHTML = `<div class="absolute -top-6 left-1/2 -translate-x-1/2 w-48 h-16 rounded-full opacity-35 blur-2xl" style="background:#F59E0B;"></div>`;
+        inner.innerHTML = `<div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 50% 100%, rgba(251,191,36,0.35), transparent 65%);"></div>`;
+        front.innerHTML = `
+          <svg class="absolute -top-3 inset-x-0 w-full h-10 drop-shadow-md" viewBox="0 0 320 40" preserveAspectRatio="none" fill="none">
+            <path d="M10 6 Q80 26 160 6 Q240 26 310 6" stroke="#16A34A" stroke-width="3" fill="none"/>
+            <circle cx="45" cy="14" r="5" fill="#F97316"/><circle cx="80" cy="18" r="5.5" fill="#FACC15"/><circle cx="115" cy="14" r="5" fill="#F97316"/>
+            <circle cx="160" cy="8" r="6" fill="#EF4444"/>
+            <circle cx="205" cy="14" r="5" fill="#F97316"/><circle cx="240" cy="18" r="5.5" fill="#FACC15"/><circle cx="275" cy="14" r="5" fill="#F97316"/>
+          </svg>
+          <svg class="absolute -bottom-4 -left-3 w-16 h-16 drop-shadow-[0_0_12px_rgba(251,191,36,0.7)]" viewBox="0 0 64 64" fill="none">
+            <path class="anim-flame" d="M32 10 C38 20, 40 28, 32 34 C24 28, 26 20, 32 10 Z" fill="#FDE047"/>
+            <path class="anim-flame" d="M32 16 C35 22, 36 27, 32 31 C28 27, 29 22, 32 16 Z" fill="#F97316"/>
+            <path d="M12 36 C14 50, 50 50, 52 36 Z" fill="#B45309"/>
+            <ellipse cx="32" cy="36" rx="20" ry="4.5" fill="#D97706"/>
+          </svg>
+          <svg class="absolute -bottom-4 -right-3 w-16 h-16 drop-shadow-[0_0_12px_rgba(251,191,36,0.7)]" viewBox="0 0 64 64" fill="none">
+            <path class="anim-flame" style="animation-delay:-0.5s;" d="M32 10 C38 20, 40 28, 32 34 C24 28, 26 20, 32 10 Z" fill="#FDE047"/>
+            <path class="anim-flame" style="animation-delay:-0.5s;" d="M32 16 C35 22, 36 27, 32 31 C28 27, 29 22, 32 16 Z" fill="#F97316"/>
+            <path d="M12 36 C14 50, 50 50, 52 36 Z" fill="#B45309"/>
+            <ellipse cx="32" cy="36" rx="20" ry="4.5" fill="#D97706"/>
+          </svg>
+          <svg class="absolute -top-6 right-8 w-5 h-5 anim-star" viewBox="0 0 24 24" fill="#FDE047"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+          <svg class="absolute -top-5 left-10 w-4 h-4 anim-star" style="animation-delay:-1.2s;" viewBox="0 0 24 24" fill="#FB923C"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+        `;
+      } else if (themeId === 'holi') {
+        behind.innerHTML = `
+          <div class="absolute -top-6 -left-5 w-24 h-24 rounded-full opacity-55 blur-xl" style="background:#EC4899;"></div>
+          <div class="absolute -top-6 -right-5 w-24 h-24 rounded-full opacity-55 blur-xl" style="background:#FACC15;"></div>
+          <div class="absolute -bottom-6 -left-5 w-24 h-24 rounded-full opacity-55 blur-xl" style="background:#06B6D4;"></div>
+          <div class="absolute -bottom-6 -right-5 w-24 h-24 rounded-full opacity-55 blur-xl" style="background:#A855F7;"></div>
+        `;
+        inner.innerHTML = ``;
+        front.innerHTML = `
+          <svg class="absolute -top-5 -left-4 w-16 h-16 anim-bob drop-shadow" viewBox="0 0 64 64" fill="#EC4899">
+            <circle cx="28" cy="28" r="14"/><circle cx="14" cy="18" r="6"/><circle cx="44" cy="16" r="5"/><circle cx="18" cy="46" r="5.5"/>
+          </svg>
+          <svg class="absolute -top-5 -right-4 w-16 h-16 anim-bob-alt drop-shadow" viewBox="0 0 64 64" fill="#FACC15">
+            <circle cx="36" cy="28" r="13"/><circle cx="50" cy="16" r="6"/><circle cx="20" cy="14" r="5"/><circle cx="48" cy="46" r="5"/>
+          </svg>
+          <svg class="absolute -bottom-4 -left-4 w-14 h-14 anim-bob-alt drop-shadow" viewBox="0 0 56 56" fill="#22D3EE">
+            <circle cx="24" cy="30" r="12"/><circle cx="10" cy="20" r="5"/><circle cx="38" cy="40" r="4.5"/>
+          </svg>
+          <svg class="absolute -bottom-4 -right-4 w-14 h-14 anim-bob drop-shadow" viewBox="0 0 56 56" fill="#C084FC">
+            <circle cx="32" cy="30" r="12"/><circle cx="44" cy="18" r="5"/><circle cx="18" cy="42" r="4.5"/>
+          </svg>
+          <span class="absolute -top-2 left-1/3 w-3 h-3 rounded-full bg-lime-400 anim-firefly"></span>
+          <span class="absolute bottom-2 right-1/3 w-2.5 h-2.5 rounded-full bg-pink-400 anim-firefly" style="animation-delay:-1.5s;"></span>
+        `;
+      } else if (themeId === 'sankranti') {
+        behind.innerHTML = `<div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full anim-sun" style="background:linear-gradient(180deg,#FEF08A,#F59E0B);"></div>`;
+        inner.innerHTML = `<div class="absolute inset-0 opacity-25" style="background: radial-gradient(circle at 50% 0%, rgba(250,204,21,0.35), transparent 60%);"></div>`;
+        front.innerHTML = `
+          <svg class="absolute -top-8 -left-4 w-16 h-24 anim-kite drop-shadow-lg" viewBox="0 0 64 96" fill="none">
+            <polygon points="32,4 54,28 32,52 10,28" fill="#EF4444"/>
+            <polygon points="32,4 54,28 32,28" fill="#FACC15"/>
+            <path d="M32 52 Q24 68 36 78 Q28 86 34 94" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="absolute -top-7 -right-4 w-16 h-24 anim-kite drop-shadow-lg" style="animation-delay:-1.8s;" viewBox="0 0 64 96" fill="none">
+            <polygon points="32,4 54,28 32,52 10,28" fill="#22C55E"/>
+            <polygon points="32,4 10,28 32,28" fill="#38BDF8"/>
+            <path d="M32 52 Q40 68 28 78 Q36 86 30 94" stroke="#F472B6" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="absolute -bottom-3 -right-2 w-12 h-14 anim-tree" viewBox="0 0 48 56" fill="none">
+            <line x1="28" y1="54" x2="34" y2="10" stroke="#84CC16" stroke-width="4" stroke-linecap="round"/>
+            <line x1="18" y1="54" x2="22" y2="18" stroke="#65A30D" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        `;
+      } else if (themeId === 'christmas') {
+        behind.innerHTML = ``;
+        inner.innerHTML = `
+          <span class="absolute top-0 left-10 w-1.5 h-1.5 rounded-full bg-white/80 anim-snow"></span>
+          <span class="absolute top-0 left-1/2 w-2 h-2 rounded-full bg-white/75 anim-snow" style="animation-delay:-1.6s;"></span>
+          <span class="absolute top-0 right-12 w-1.5 h-1.5 rounded-full bg-white/80 anim-snow" style="animation-delay:-3s;"></span>
+        `;
+        front.innerHTML = `
+          <svg class="absolute -top-2 inset-x-0 w-full h-8" viewBox="0 0 320 32" preserveAspectRatio="none" fill="none">
+            <path d="M12 6 Q160 18 308 6" stroke="#14532D" stroke-width="2"/>
+            <circle cx="55" cy="10" r="3.5" fill="#FDE047" class="anim-star"/>
+            <circle cx="110" cy="13" r="3.5" fill="#EF4444" class="anim-star" style="animation-delay:-0.8s;"/>
+            <circle cx="160" cy="14" r="3.5" fill="#38BDF8" class="anim-star" style="animation-delay:-1.5s;"/>
+            <circle cx="210" cy="13" r="3.5" fill="#4ADE80" class="anim-star" style="animation-delay:-2.1s;"/>
+            <circle cx="265" cy="10" r="3.5" fill="#FDE047" class="anim-star" style="animation-delay:-0.4s;"/>
+          </svg>
+          <svg class="absolute -top-4 -left-3 w-16 h-14 drop-shadow-md" viewBox="0 0 64 56" fill="none">
+            <ellipse cx="22" cy="24" rx="14" ry="7" transform="rotate(-25 22 24)" fill="#15803D"/>
+            <ellipse cx="36" cy="22" rx="14" ry="7" transform="rotate(20 36 22)" fill="#166534"/>
+            <circle cx="28" cy="26" r="4" fill="#EF4444"/><circle cx="34" cy="29" r="3.5" fill="#DC2626"/><circle cx="25" cy="31" r="3.5" fill="#EF4444"/>
+          </svg>
+          <svg class="absolute -bottom-4 -right-3 w-12 h-12 anim-bob drop-shadow-md" viewBox="0 0 48 48" fill="none">
+            <rect x="8" y="16" width="32" height="26" rx="4" fill="#DC2626"/>
+            <rect x="21" y="16" width="6" height="26" fill="#FACC15"/>
+            <rect x="8" y="25" width="32" height="6" fill="#FACC15"/>
+            <circle cx="20" cy="13" r="4" stroke="#FACC15" stroke-width="2.5"/><circle cx="28" cy="13" r="4" stroke="#FACC15" stroke-width="2.5"/>
+          </svg>
+        `;
+      } else if (themeId === 'newyear') {
+        behind.innerHTML = `<div class="absolute -top-6 right-6 w-24 h-24 rounded-full opacity-40 blur-2xl" style="background:#FDE047;"></div>`;
+        inner.innerHTML = `<div class="absolute inset-0 opacity-25" style="background: radial-gradient(circle at 80% 10%, rgba(253,224,71,0.3), transparent 55%);"></div>`;
+        front.innerHTML = `
+          <svg class="absolute -top-8 -right-4 w-20 h-20 anim-firework" viewBox="0 0 80 80" fill="none">
+            <g stroke="#FDE047" stroke-width="2.5" stroke-linecap="round">
+              <line x1="40" y1="10" x2="40" y2="26"/><line x1="40" y1="54" x2="40" y2="70"/>
+              <line x1="10" y1="40" x2="26" y2="40"/><line x1="54" y1="40" x2="70" y2="40"/>
+              <line x1="18" y1="18" x2="30" y2="30"/><line x1="50" y1="50" x2="62" y2="62"/>
+              <line x1="62" y1="18" x2="50" y2="30"/><line x1="30" y1="50" x2="18" y2="62"/>
+            </g>
+            <circle cx="40" cy="40" r="4" fill="#FFFFFF"/>
+          </svg>
+          <svg class="absolute -top-7 -left-4 w-16 h-16 anim-firework" style="animation-delay:-1.3s;" viewBox="0 0 64 64" fill="none">
+            <g stroke="#F472B6" stroke-width="2.2" stroke-linecap="round">
+              <line x1="32" y1="6" x2="32" y2="20"/><line x1="32" y1="44" x2="32" y2="58"/>
+              <line x1="6" y1="32" x2="20" y2="32"/><line x1="44" y1="32" x2="58" y2="32"/>
+              <line x1="14" y1="14" x2="24" y2="24"/><line x1="40" y1="40" x2="50" y2="50"/>
+            </g>
+            <circle cx="32" cy="32" r="3" fill="#FDE047"/>
+          </svg>
+          <div class="absolute -bottom-3 left-10 w-8 h-2.5 rounded-full bg-amber-300 rotate-12 anim-bob"></div>
+          <div class="absolute -bottom-2 right-12 w-6 h-2.5 rounded-full bg-sky-300 -rotate-12 anim-bob-alt"></div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO SYNTHESIZED ALARM SOUNDS
+    // =========================================================================
+    function getAudioCtx() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    function playAlarmSound(soundName) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const playTone = (freq, start, dur, type = 'sine', gainVal = 0.18) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.001, now + start);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.03);
+      };
+
+      if (soundName === 'Gentle Chime') {
+        playTone(523.25, 0, 0.45, 'sine', 0.16);
+        playTone(659.25, 0.18, 0.45, 'sine', 0.16);
+        playTone(783.99, 0.36, 0.7, 'sine', 0.18);
+      } else if (soundName === 'Zen Bell') {
+        playTone(432, 0, 1.3, 'triangle', 0.2);
+        playTone(864, 0, 0.9, 'sine', 0.08);
+      } else if (soundName === 'Digital Beep') {
+        playTone(880, 0, 0.12, 'square', 0.1);
+        playTone(880, 0.18, 0.12, 'square', 0.1);
+        playTone(1046.5, 0.36, 0.22, 'square', 0.11);
+      } else if (soundName === 'Upbeat Pulse') {
+        playTone(587.33, 0, 0.15, 'triangle', 0.16);
+        playTone(739.99, 0.14, 0.15, 'triangle', 0.16);
+        playTone(880, 0.28, 0.15, 'triangle', 0.16);
+        playTone(1174.66, 0.42, 0.35, 'triangle', 0.18);
+      }
+    }
+
+    // =========================================================================
+    // 5. PRIORITY WISHES & TWO-LEVEL ROTATION ENGINE
+    // =========================================================================
+    function getPriorityWish() {
+      const s = state.settings;
+      const today = getTodayStr();
+
+      // Priority 1: Festival Wish (Active Preview or Today's Festival)
+      if (s.festivalPreview && s.festivalPreview !== 'none') {
+        const w = FESTIVAL_WISHES[s.festivalPreview];
+        if (w) return { label: 'FESTIVAL WISH', title: w.title, subtitle: w.subtitle };
+      }
+      if (s.autoFestival) {
+        const fest = getAllFestivals().find(f => f.date === today);
+        if (fest) {
+          const w = FESTIVAL_WISHES[fest.theme] || { title: `Happy ${fest.name}! ${fest.icon || '✨'}`, subtitle: fest.wish || 'Wishing you a joyful and memorable celebration!' };
+          return { label: 'FESTIVAL WISH', title: w.title, subtitle: fest.wish || w.subtitle };
+        }
+      }
+
+      // Priority 2: Birthday or Google Calendar Marked Event for Today
+      const todayEvent = (state.calendarEvents || []).find(ev => ev.date === today);
+      if (todayEvent) {
+        if (todayEvent.type === 'birthday') {
+          return {
+            label: 'BIRTHDAY WISH',
+            title: `Happy Birthday, ${todayEvent.title}! 🎂`,
+            subtitle: todayEvent.wish || 'Wishing them a wonderful year filled with joy & success!'
+          };
+        }
+        return {
+          label: 'CALENDAR MARK',
+          title: `📅 ${todayEvent.title}`,
+          subtitle: todayEvent.wish || 'Marked on your calendar for today. Have a great one!'
+        };
+      }
+
+      // Priority 3: Good Morning Wish (5:00 AM – 11:59 AM or Simulated Morning)
+      if (getCurrentTimeSlot() === 'morning') {
+        const idx = new Date().getDate() % MORNING_WISHES.length;
+        return {
+          label: 'GOOD MORNING',
+          title: 'Good Morning! ☀️',
+          subtitle: MORNING_WISHES[idx]
+        };
+      }
+
+      return null;
+    }
+
+    function getActiveCategoryCycle() {
+      const base = CATEGORY_ORDER.filter(c => state.settings.enabledCategories.includes(c));
+      return getPriorityWish() ? ['WISH', ...base] : base;
+    }
+
+    function getTextScaleClasses() {
+      if (state.settings.textSize === 'Compact') return { h: 'text-base', sub: 'text-xs', emoji: 'text-4xl' };
+      if (state.settings.textSize === 'Large') return { h: 'text-xl', sub: 'text-sm', emoji: 'text-6xl' };
+      return { h: 'text-lg', sub: 'text-[13px]', emoji: 'text-5xl' };
+    }
+
+    function formatShortDate(dateStr) {
+      if (!dateStr) return '';
+      if (dateStr === getTodayStr()) return 'Today';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function getPendingTasks() {
+      const rank = { High: 3, Medium: 2, Low: 1 };
+      return state.tasks
+        .filter(t => !t.completed)
+        .sort((a, b) => (rank[b.priority] || 2) - (rank[a.priority] || 2));
+    }
+
+    function renderWidget(animateCategory = true) {
+      const labelEl = document.getElementById('widgetCategoryLabel');
+      const area = document.getElementById('widgetContentArea');
+      const pausedBadge = document.getElementById('widgetPausedBadge');
+      if (!labelEl || !area) return;
+
+      const sz = getTextScaleClasses();
+      const activeCycle = getActiveCategoryCycle();
+
+      if (!activeCycle.includes(currentCategory)) {
+        currentCategory = activeCycle[0] || 'TODO';
+      }
+
+      const activeWish = currentCategory === 'WISH' ? getPriorityWish() : null;
+      labelEl.textContent = activeWish ? activeWish.label : (currentCategory === 'TODO' ? 'TO-DO' : currentCategory);
+      if (pausedBadge) pausedBadge.classList.toggle('hidden', !(!screenIsOn && state.settings.screenOnOnly));
+
+      area.innerHTML = '';
+      const wrapper = document.createElement('div');
+      wrapper.className = `w-full ${animateCategory ? 'anim-cat-in' : ''}`;
+
+      if (currentCategory === 'WISH' && activeWish) {
+        wrapper.innerHTML = `
+          <div class="space-y-1.5">
+            <p class="${sz.h} font-extrabold leading-snug text-accent">${escapeHtml(activeWish.title)}</p>
+            <p class="${sz.sub} text-main/90 leading-snug line-clamp-2">${escapeHtml(activeWish.subtitle)}</p>
+          </div>
+        `;
+      } else if (currentCategory === 'TODO') {
+        const pending = getPendingTasks();
+        if (pending.length === 0) {
+          wrapper.innerHTML = `
+            <div>
+              <p class="${sz.h} font-bold">All caught up! ✨</p>
+              <p class="${sz.sub} text-muted mt-0.5">No pending tasks. Enjoy the calm.</p>
+            </div>
+          `;
+        } else {
+          if (currentTodoIndex >= pending.length) currentTodoIndex = 0;
+          const task = pending[currentTodoIndex];
+          const dateLabel = task.date ? formatShortDate(task.date) : '';
+          wrapper.innerHTML = `
+            <div id="todoSlideItem" class="anim-task-in flex items-center justify-between gap-3">
+              <div class="flex-1 min-w-0">
+                <p class="${sz.h} font-semibold leading-snug line-clamp-2">${escapeHtml(task.title)}</p>
+                ${dateLabel ? `<span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/25 text-accent">${dateLabel}</span>` : ''}
+              </div>
+              <span class="text-xs font-bold text-accent shrink-0 opacity-90">${currentTodoIndex + 1}/${pending.length}</span>
+            </div>
+          `;
+        }
+      } else {
+        const pool = state.content.filter(c => c.category === currentCategory);
+        if (pool.length === 0) {
+          wrapper.innerHTML = `<p class="${sz.sub} text-muted">No items in ${currentCategory}. Add one in Library.</p>`;
+        } else {
+          const idx = (categoryItemPointers[currentCategory] || 0) % pool.length;
+          const item = pool[idx];
+
+          if (currentCategory === 'WORD') {
+            wrapper.innerHTML = `
+              <div class="space-y-1">
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span class="${sz.h} font-extrabold">${escapeHtml(item.primary)}</span>
+                  ${item.tertiary ? `<span class="text-xs text-muted">${escapeHtml(item.tertiary)}</span>` : ''}
+                </div>
+                <p class="${sz.sub} text-muted leading-snug line-clamp-2">${escapeHtml(item.secondary)}</p>
+              </div>
+            `;
+          } else if (currentCategory === 'FACT') {
+            wrapper.innerHTML = `
+              <div class="space-y-1">
+                <p class="${sz.h} font-bold leading-snug line-clamp-2">${escapeHtml(item.primary)}</p>
+                <p class="${sz.sub} text-muted leading-snug line-clamp-2">${escapeHtml(item.secondary)}</p>
+              </div>
+            `;
+          } else if (currentCategory === 'FUN') {
+            const isImg = item.tertiary && item.tertiary.startsWith('http');
+            wrapper.innerHTML = `
+              <div class="flex items-center gap-4">
+                ${isImg
+                  ? `<img src="${escapeHtml(item.tertiary)}" onerror="this.outerHTML='<span class=\\'${sz.emoji}\\'>😎</span>'" class="w-16 h-16 rounded-2xl object-cover shrink-0" />`
+                  : `<span class="${sz.emoji} shrink-0 leading-none">${escapeHtml(item.primary)}</span>`
+                }
+                <p class="${sz.sub} font-medium leading-snug line-clamp-3">${escapeHtml(item.secondary)}</p>
+              </div>
+            `;
+          } else if (currentCategory === 'QUOTE') {
+            wrapper.innerHTML = `
+              <div class="space-y-1.5">
+                <p class="${sz.h} italic font-medium leading-snug line-clamp-3">“${escapeHtml(item.primary)}”</p>
+                ${item.secondary ? `<p class="text-xs text-muted font-medium">— ${escapeHtml(item.secondary)}</p>` : ''}
+              </div>
+            `;
+          } else if (currentCategory === 'PHRASE') {
+            wrapper.innerHTML = `
+              <div class="space-y-1">
+                <p class="${sz.h} font-bold leading-snug">${escapeHtml(item.primary)}</p>
+                <p class="${sz.sub} text-muted leading-snug line-clamp-2">${escapeHtml(item.secondary)}</p>
+              </div>
+            `;
+          }
+        }
+      }
+      area.appendChild(wrapper);
+    }
+
+    function stepTodoScroll() {
+      if (!screenIsOn && state.settings.screenOnOnly) return;
+      if (currentCategory !== 'TODO') return;
+      const pending = getPendingTasks();
+      if (pending.length <= 1) return;
+
+      const el = document.getElementById('todoSlideItem');
+      if (el) {
+        el.classList.remove('anim-task-in');
+        el.classList.add('anim-task-out');
+        setTimeout(() => {
+          currentTodoIndex = (currentTodoIndex + 1) % pending.length;
+          renderWidget(false);
+        }, 350);
+      } else {
+        currentTodoIndex = (currentTodoIndex + 1) % pending.length;
+        renderWidget(false);
+      }
+    }
+
+    function advanceCategory(manual = false) {
+      if (!manual && !screenIsOn && state.settings.screenOnOnly) return;
+      const activeCycle = getActiveCategoryCycle();
+      if (activeCycle.length === 0) return;
+      const idx = activeCycle.indexOf(currentCategory);
+      currentCategory = activeCycle[(idx + 1) % activeCycle.length];
+      if (currentCategory === 'TODO') {
+        currentTodoIndex = 0;
+      } else if (currentCategory !== 'WISH') {
+        categoryItemPointers[currentCategory] = (categoryItemPointers[currentCategory] || 0) + 1;
+      }
+      renderWidget(true);
+    }
+
+    function forceNextCategory() {
+      advanceCategory(true);
+      restartTimers();
+    }
+
+    function restartTimers() {
+      clearInterval(todoTimer);
+      clearInterval(categoryTimer);
+      todoTimer = setInterval(stepTodoScroll, state.settings.todoScrollSec * 1000);
+      categoryTimer = setInterval(() => advanceCategory(false), state.settings.categoryIntervalSec * 1000);
+    }
+
+    function toggleScreenSim() {
+      screenIsOn = !screenIsOn;
+      document.getElementById('screenDot').className = `w-2 h-2 rounded-full ${screenIsOn ? 'bg-emerald-400' : 'bg-rose-400'}`;
+      document.getElementById('screenLabel').textContent = screenIsOn ? 'Screen: ON' : 'Screen: OFF';
+      renderWidget(false);
+      showToast(screenIsOn ? 'Screen ON — Rotation active' : 'Screen OFF — Rotation paused to save battery');
+    }
+
+    // =========================================================================
+    // 6. TASKS & CUSTOMIZABLE ALARMS
+    // =========================================================================
+    function renderTaskCardHtml(t) {
+      const pColor = t.priority === 'High' ? 'text-rose-400' : t.priority === 'Low' ? 'text-emerald-400' : 'text-amber-400';
+      const alarmBadge = t.alarm && !t.completed
+        ? `<span class="text-[10px] font-semibold text-accent">⏰ ${escapeHtml(t.alarm.label)} · ${escapeHtml(t.alarm.sound)}</span>`
+        : '';
+      const dateBadge = t.date ? `<span class="text-[10px] text-muted">📅 ${formatShortDate(t.date)}</span>` : '';
+
+      return `
+        <div class="surface-card rounded-2xl p-3.5 flex items-center gap-3 transition">
+          <button onclick="toggleTask(${t.id})" class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${t.completed ? 'bg-accent border-[var(--accent)]' : 'border-[var(--text-muted)]'}">
+            ${t.completed ? '<span class="text-[11px] font-extrabold">✓</span>' : ''}
+          </button>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold truncate ${t.completed ? 'line-through text-muted' : ''}">${escapeHtml(t.title)}</p>
+            <div class="flex items-center gap-2 flex-wrap mt-0.5">
+              <span class="text-[10px] font-bold ${pColor}">${t.priority}</span>
+              ${dateBadge}
+              ${alarmBadge}
+            </div>
+          </div>
+          <button onclick="deleteTask(${t.id})" class="p-1.5 text-muted hover:text-rose-400 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderTasks() {
+      const container = document.getElementById('taskListContainer');
+      const badge = document.getElementById('pendingCountBadge');
+      const pendingCount = state.tasks.filter(t => !t.completed).length;
+      if (badge) badge.textContent = pendingCount;
+
+      if (!container) return;
+      if (state.tasks.length === 0) {
+        container.innerHTML = `<div class="surface-card rounded-2xl p-5 text-center text-xs text-muted">No tasks yet. Tap Quick Task to add one!</div>`;
+        return;
+      }
+
+      const rank = { High: 3, Medium: 2, Low: 1 };
+      const sorted = [...state.tasks].sort((a, b) => {
+        if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        return (rank[b.priority] || 2) - (rank[a.priority] || 2);
+      });
+      container.innerHTML = sorted.map(renderTaskCardHtml).join('');
+    }
+
+    function openAddTaskModal(prefillDate = null) {
+      document.getElementById('taskTitleInput').value = '';
+      document.getElementById('taskDateInput').value = prefillDate || getTodayStr();
+      newTaskPriority = 'Medium';
+      newAlarmEnabled = false;
+      newAlarmPresetMins = 1;
+      newAlarmExactTime = '';
+      newAlarmSound = 'Gentle Chime';
+      newAlarmRepeat = 'Once';
+      newAlarmSnooze = 5;
+
+      document.getElementById('alarmExactTimeInput').value = '';
+      document.getElementById('toggleTaskAlarm').classList.remove('active');
+      document.getElementById('alarmConfigSection').classList.add('hidden');
+      selectPriority('Medium');
+      renderAlarmModalControls();
+      document.getElementById('addTaskModal').classList.remove('hidden');
+    }
+
+    function closeAddTaskModal() {
+      document.getElementById('addTaskModal').classList.add('hidden');
+    }
+
+    function selectPriority(p) {
+      newTaskPriority = p;
+      document.querySelectorAll('#priorityChips button').forEach(btn => {
+        btn.className = `flex-1 py-2 rounded-xl text-[11px] font-semibold transition ${btn.dataset.p === p ? 'bg-accent' : 'surface-var'}`;
+      });
+    }
+
+    function toggleTaskAlarmSection() {
+      newAlarmEnabled = !newAlarmEnabled;
+      document.getElementById('toggleTaskAlarm').classList.toggle('active', newAlarmEnabled);
+      document.getElementById('alarmConfigSection').classList.toggle('hidden', !newAlarmEnabled);
+    }
+
+    function selectAlarmPreset(mins) {
+      newAlarmPresetMins = mins;
+      newAlarmExactTime = '';
+      document.getElementById('alarmExactTimeInput').value = '';
+      renderAlarmModalControls();
+    }
+
+    function onExactTimePicked(val) {
+      newAlarmExactTime = val;
+      if (val) newAlarmPresetMins = null;
+      renderAlarmModalControls();
+    }
+
+    function selectAlarmSound(s) {
+      newAlarmSound = s;
+      playAlarmSound(s);
+      renderAlarmModalControls();
+    }
+
+    function previewSelectedAlarmSound() {
+      playAlarmSound(newAlarmSound);
+    }
+
+    function selectAlarmRepeat(r) {
+      newAlarmRepeat = r;
+      renderAlarmModalControls();
+    }
+
+    function selectAlarmSnooze(m) {
+      newAlarmSnooze = m;
+      renderAlarmModalControls();
+    }
+
+    function renderAlarmModalControls() {
+      document.querySelectorAll('#alarmPresetChips button').forEach(btn => {
+        const m = Number(btn.dataset.m);
+        btn.className = `px-3 py-1.5 rounded-full text-xs font-semibold transition ${newAlarmPresetMins === m ? 'bg-accent' : 'surface-var'}`;
+      });
+
+      document.getElementById('alarmSoundChips').innerHTML = ALARM_SOUNDS.map(s => `
+        <button type="button" onclick="selectAlarmSound('${s}')" class="px-2.5 py-2 rounded-xl text-[11px] font-semibold text-left truncate transition ${newAlarmSound === s ? 'bg-accent' : 'surface-var'}">${s}</button>
+      `).join('');
+
+      document.getElementById('alarmRepeatChips').innerHTML = ALARM_REPEATS.map(r => `
+        <button type="button" onclick="selectAlarmRepeat('${r}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${newAlarmRepeat === r ? 'bg-accent' : 'surface-var'}">${r}</button>
+      `).join('');
+
+      document.getElementById('alarmSnoozeChips').innerHTML = ALARM_SNOOZES.map(m => `
+        <button type="button" onclick="selectAlarmSnooze(${m})" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${newAlarmSnooze === m ? 'bg-accent' : 'surface-var'}">${m}m</button>
+      `).join('');
+    }
+
+    function saveTask() {
+      const title = document.getElementById('taskTitleInput').value.trim();
+      const date = document.getElementById('taskDateInput').value || getTodayStr();
+      if (!title) return;
+
+      let alarmObj = null;
+      if (newAlarmEnabled) {
+        let triggerAt = Date.now() + (newAlarmPresetMins || 1) * 60000;
+        let label = '';
+        if (newAlarmExactTime) {
+          const [hh, mm] = newAlarmExactTime.split(':').map(Number);
+          const dt = new Date();
+          dt.setHours(hh, mm, 0, 0);
+          if (dt.getTime() <= Date.now()) dt.setDate(dt.getDate() + 1);
+          triggerAt = dt.getTime();
+          label = dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } else {
+          const dt = new Date(triggerAt);
+          label = dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        alarmObj = {
+          triggerAt,
+          label,
+          sound: newAlarmSound,
+          repeat: newAlarmRepeat,
+          snoozeMins: newAlarmSnooze,
+          fired: false
+        };
+      }
+
+      state.tasks.unshift({
+        id: Date.now(),
+        title,
+        priority: newTaskPriority,
+        date,
+        completed: false,
+        alarm: alarmObj
+      });
+
+      saveState();
+      closeAddTaskModal();
+      renderTasks();
+      if (activeTab === 'calendar') renderCalendar();
+      renderWidget(false);
+      showToast(alarmObj ? `Task added with alarm at ${alarmObj.label}` : 'Task added to LOOP');
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) {
+        t.completed = !t.completed;
+        saveState();
+        renderTasks();
+        if (activeTab === 'calendar') renderCalendar();
+        renderWidget(false);
+      }
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState();
+      renderTasks();
+      if (activeTab === 'calendar') renderCalendar();
+      renderWidget(false);
+    }
+
+    function checkTaskAlarms() {
+      if (ringingTaskId !== null) return;
+      const now = Date.now();
+      const due = state.tasks.find(t => !t.completed && t.alarm && !t.alarm.fired && t.alarm.triggerAt <= now);
+      if (due) triggerRingingAlarm(due);
+    }
+
+    function triggerRingingAlarm(task) {
+      ringingTaskId = task.id;
+      task.alarm.fired = true;
+      saveState();
+
+      document.getElementById('ringingTaskTitle').textContent = task.title;
+      document.getElementById('ringingAlarmMeta').textContent = `${task.alarm.sound} · ${task.alarm.repeat}`;
+      document.getElementById('btnSnoozeAlarm').textContent = `Snooze ${task.alarm.snoozeMins}m`;
+      document.getElementById('ringingAlarmModal').classList.remove('hidden');
+
+      playAlarmSound(task.alarm.sound);
+      clearInterval(ringingSoundLoop);
+      ringingSoundLoop = setInterval(() => playAlarmSound(task.alarm.sound), 2200);
+    }
+
+    function snoozeRingingAlarm() {
+      const task = state.tasks.find(t => t.id === ringingTaskId);
+      if (task && task.alarm) {
+        const nextMs = Date.now() + task.alarm.snoozeMins * 60000;
+        task.alarm.triggerAt = nextMs;
+        task.alarm.label = new Date(nextMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        task.alarm.fired = false;
+        saveState();
+        showToast(`Snoozed for ${task.alarm.snoozeMins} minutes`);
+      }
+      stopRingingAlarmUI();
+      renderTasks();
+    }
+
+    function dismissRingingAlarm() {
+      stopRingingAlarmUI();
+      renderTasks();
+    }
+
+    function stopRingingAlarmUI() {
+      clearInterval(ringingSoundLoop);
+      ringingTaskId = null;
+      document.getElementById('ringingAlarmModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. INTERACTIVE CALENDAR TAB (TASKS, FESTIVALS, BIRTHDAYS & G-CAL SYNC)
+    // =========================================================================
+    function renderCalendar() {
+      const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      document.getElementById('calendarMonthTitle').textContent = `${monthNames[calViewMonth]} ${calViewYear}`;
+
+      const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      const todayStr = getTodayStr();
+      const festivals = getAllFestivals();
+      const events = state.calendarEvents || [];
+
+      let cellsHtml = '';
+      for (let i = 0; i < firstDay; i++) {
+        cellsHtml += `<div></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const hasTask = state.tasks.some(t => t.date === dateStr && !t.completed);
+        const fest = festivals.find(f => f.date === dateStr);
+        const hasEvent = events.some(e => e.date === dateStr);
+        const isSelected = dateStr === selectedCalendarDate;
+        const isToday = dateStr === todayStr;
+
+        cellsHtml += `
+          <button onclick="selectCalendarDate('${dateStr}')" class="h-11 rounded-xl flex flex-col items-center justify-center relative transition active:scale-90 ${isSelected ? 'bg-accent font-extrabold' : isToday ? 'surface-var font-bold border border-[var(--accent)]' : 'hover:bg-white/5'}">
+            <span class="text-xs leading-none">${day}</span>
+            <div class="flex items-center gap-0.5 mt-1 h-2">
+              ${hasTask ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-black/60' : 'bg-accent'}"></span>` : ''}
+              ${fest ? `<span class="text-[9px] leading-none text-amber-400">★</span>` : ''}
+              ${hasEvent ? `<span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>` : ''}
+            </div>
+          </button>
+        `;
+      }
+      document.getElementById('calendarDaysGrid').innerHTML = cellsHtml;
+      renderSelectedDateDetails();
+    }
+
+    function shiftCalendarMonth(delta) {
+      calViewMonth += delta;
+      if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+      if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+      renderCalendar();
+    }
+
+    function jumpCalendarToday() {
+      const now = new Date();
+      calViewYear = now.getFullYear();
+      calViewMonth = now.getMonth();
+      selectedCalendarDate = getTodayStr();
+      renderCalendar();
+    }
+
+    function selectCalendarDate(dateStr) {
+      selectedCalendarDate = dateStr;
+      renderCalendar();
+    }
+
+    function renderSelectedDateDetails() {
+      const [y, m, d] = selectedCalendarDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const formatted = dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      document.getElementById('selectedDateHeading').textContent = formatted;
+      document.getElementById('btnAddTaskForDate').textContent = `+ Add Task for ${formatShortDate(selectedCalendarDate)}`;
+
+      // Festival Banner
+      const fest = getAllFestivals().find(f => f.date === selectedCalendarDate);
+      const festBox = document.getElementById('selectedDateFestivalBox');
+      if (fest) {
+        festBox.classList.remove('hidden');
+        festBox.innerHTML = `
+          <div class="surface-card rounded-2xl p-3.5 flex items-center justify-between gap-2 border border-amber-400/40">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-2xl">${fest.icon || '✨'}</span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Festival Theme</p>
+                <p class="text-sm font-bold truncate">${escapeHtml(fest.name)}</p>
+              </div>
+            </div>
+            <button onclick="previewFestivalFromCalendar('${fest.theme}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-accent shrink-0 active:scale-95 transition">
+              Preview Theme
+            </button>
+          </div>
+        `;
+      } else {
+        festBox.classList.add('hidden');
+        festBox.innerHTML = '';
+      }
+
+      // Birthdays & Google Calendar Events
+      const dayEvents = (state.calendarEvents || []).filter(e => e.date === selectedCalendarDate);
+      const eventsEl = document.getElementById('selectedDateEventsList');
+      if (dayEvents.length === 0) {
+        eventsEl.innerHTML = '';
+      } else {
+        eventsEl.innerHTML = dayEvents.map(ev => `
+          <div class="surface-card rounded-2xl p-3 flex items-center justify-between gap-2 border border-pink-400/35">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xl">${ev.type === 'birthday' ? '🎂' : '📅'}</span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-pink-400">${ev.type === 'birthday' ? 'Birthday' : 'Google Calendar'}</p>
+                <p class="text-sm font-bold truncate">${escapeHtml(ev.title)}</p>
+                ${ev.wish ? `<p class="text-xs text-muted truncate">${escapeHtml(ev.wish)}</p>` : ''}
+              </div>
+            </div>
+            <button onclick="deleteCalendarEvent(${ev.id})" class="text-muted hover:text-rose-400 p-1.5 text-xs">✕</button>
+          </div>
+        `).join('');
+      }
+
+      // Tasks on Selected Date
+      const dayTasks = state.tasks.filter(t => t.date === selectedCalendarDate);
+      const listEl = document.getElementById('selectedDateTasksList');
+      if (dayTasks.length === 0) {
+        listEl.innerHTML = `<div class="surface-card rounded-2xl p-4 text-center text-xs text-muted">No tasks scheduled for this date.</div>`;
+      } else {
+        listEl.innerHTML = dayTasks.map(renderTaskCardHtml).join('');
+      }
+    }
+
+    function syncGoogleCalendarDemo() {
+      const today = getTodayStr();
+      const exists = (state.calendarEvents || []).some(e => e.date === today && e.type === 'birthday');
+      if (!exists) {
+        state.calendarEvents.unshift({
+          id: Date.now(),
+          date: today,
+          type: 'birthday',
+          title: 'Bestie',
+          wish: 'Wishing you endless laughter, cake, and an amazing year ahead!'
+        });
+      }
+      state.calendarEvents.push({
+        id: Date.now() + 1,
+        date: today,
+        type: 'gcal',
+        title: 'Team Design Sync',
+        wish: 'Synced from Google Calendar · 11:00 AM'
+      });
+      state.settings.festivalPreview = 'none';
+      saveState();
+      applyThemeAndAccent();
+      currentCategory = 'WISH';
+      renderWidget(true);
+      renderCalendar();
+      showToast('Google Calendar synced! Birthday wish is now first on widget.');
+    }
+
+    function openAddBirthdayModal(prefillDate = null) {
+      document.getElementById('birthdayNameInput').value = '';
+      document.getElementById('birthdayWishInput').value = '';
+      document.getElementById('birthdayDateInput').value = prefillDate || selectedCalendarDate || getTodayStr();
+      document.getElementById('addBirthdayModal').classList.remove('hidden');
+    }
+
+    function closeAddBirthdayModal() { document.getElementById('addBirthdayModal').classList.add('hidden'); }
+
+    function saveBirthday() {
+      const name = document.getElementById('birthdayNameInput').value.trim();
+      const wish = document.getElementById('birthdayWishInput').value.trim();
+      const date = document.getElementById('birthdayDateInput').value;
+      if (!name || !date) return;
+
+      state.calendarEvents.unshift({ id: Date.now(), date, type: 'birthday', title: name, wish });
+      saveState();
+      closeAddBirthdayModal();
+      if (date === getTodayStr()) {
+        state.settings.festivalPreview = 'none';
+        currentCategory = 'WISH';
+        applyThemeAndAccent();
+        renderWidget(true);
+      }
+      if (activeTab === 'calendar') renderCalendar();
+      showToast(`Saved ${name}'s Birthday!`);
+    }
+
+    function deleteCalendarEvent(id) {
+      state.calendarEvents = (state.calendarEvents || []).filter(e => e.id !== id);
+      saveState();
+      renderCalendar();
+      renderWidget(false);
+    }
+
+    function previewFestivalFromCalendar(themeId) {
+      state.settings.festivalPreview = themeId;
+      state.settings.customAccent = null;
+      currentCategory = 'WISH';
+      saveState();
+      applyThemeAndAccent();
+      renderWidget(true);
+      switchTab('home');
+      showToast(`Previewing ${themeId.toUpperCase()} festival theme & wish!`);
+    }
+
+    function openAddFestivalModal(prefillDate = null) {
+      document.getElementById('festivalNameInput').value = '';
+      document.getElementById('festivalWishInput').value = '';
+      document.getElementById('festivalDateInput').value = prefillDate || selectedCalendarDate || getTodayStr();
+      document.getElementById('addFestivalModal').classList.remove('hidden');
+    }
+
+    function closeAddFestivalModal() { document.getElementById('addFestivalModal').classList.add('hidden'); }
+
+    function saveCustomFestival() {
+      const name = document.getElementById('festivalNameInput').value.trim();
+      const wish = document.getElementById('festivalWishInput').value.trim();
+      const date = document.getElementById('festivalDateInput').value;
+      const theme = document.getElementById('festivalThemeSelect').value;
+      if (!name || !date) return;
+
+      const themeObj = ALL_THEMES.find(t => t.id === theme);
+      state.customFestivals.push({ date, name, wish, theme, icon: themeObj ? themeObj.icon : '🎉' });
+      saveState();
+      closeAddFestivalModal();
+      if (date === getTodayStr()) currentCategory = 'WISH';
+      applyThemeAndAccent();
+      renderWidget(true);
+      if (activeTab === 'calendar') renderCalendar();
+      showToast(`Marked "${name}" on ${formatShortDate(date)}!`);
+    }
+
+    // =========================================================================
+    // 8. LIBRARY TAB
+    // =========================================================================
+    function renderLibrary() {
+      const cats = ['WORD', 'FACT', 'FUN', 'QUOTE', 'PHRASE'];
+      document.getElementById('libraryFilterChips').innerHTML = cats.map(c => `
+        <button onclick="setLibraryFilter('${c}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${libraryFilter === c ? 'bg-accent' : 'surface-card text-muted'}">${c}</button>
+      `).join('');
+
+      const items = state.content.filter(i => i.category === libraryFilter);
+      document.getElementById('libraryListContainer').innerHTML = items.map(item => `
+        <div class="surface-card rounded-2xl p-4 flex items-start gap-3">
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-bold leading-snug">${escapeHtml(item.primary)}</p>
+            ${item.tertiary && !item.tertiary.startsWith('http') ? `<p class="text-[11px] text-accent mt-0.5">${escapeHtml(item.tertiary)}</p>` : ''}
+            ${item.secondary ? `<p class="text-xs text-muted mt-1 leading-relaxed">${escapeHtml(item.secondary)}</p>` : ''}
+          </div>
+          <button onclick="toggleFavorite(${item.id})" class="p-1.5 rounded-full transition active:scale-90 ${item.fav ? 'text-rose-400' : 'text-muted'}">${item.fav ? '♥' : '♡'}</button>
+        </div>
+      `).join('');
+    }
+
+    function setLibraryFilter(cat) { libraryFilter = cat; renderLibrary(); }
+
+    function toggleFavorite(id) {
+      const item = state.content.find(i => i.id === id);
+      if (item) { item.fav = !item.fav; saveState(); renderLibrary(); }
+    }
+
+    function openAddContentModal() {
+      document.getElementById('addContentModalTitle').textContent = `Add Custom ${libraryFilter}`;
+      document.getElementById('customPrimaryInput').value = '';
+      document.getElementById('customSecondaryInput').value = '';
+      document.getElementById('customTertiaryInput').value = '';
+      document.getElementById('addContentModal').classList.remove('hidden');
+    }
+
+    function closeAddContentModal() { document.getElementById('addContentModal').classList.add('hidden'); }
+
+    function saveCustomContent() {
+      const primary = document.getElementById('customPrimaryInput').value.trim();
+      const secondary = document.getElementById('customSecondaryInput').value.trim();
+      const tertiary = document.getElementById('customTertiaryInput').value.trim();
+      if (!primary) return;
+      state.content.unshift({ id: Date.now(), category: libraryFilter, primary, secondary, tertiary, fav: true });
+      saveState();
+      closeAddContentModal();
+      renderLibrary();
+      showToast(`Added custom item to ${libraryFilter}`);
+    }
+
+    async function syncRandomOnline() {
+      const btn = document.getElementById('btnSyncOnline');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      let addedItem = null;
+      try {
+        const res = await fetch('https://uselessfacts.jsph.pl/api/v2/facts/random?language=en');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.text) addedItem = { id: Date.now(), category: 'FACT', primary: 'Fresh Online Fact', secondary: data.text, tertiary: '', fav: false };
+        }
+      } catch {}
+      if (!addedItem) {
+        const pick = EXTRA_ONLINE_POOL[Math.floor(Math.random() * EXTRA_ONLINE_POOL.length)];
+        addedItem = { id: Date.now(), ...pick, fav: false };
+      }
+      state.content.unshift(addedItem);
+      saveState();
+      libraryFilter = addedItem.category;
+      renderLibrary();
+      showToast(`Synced new ${addedItem.category} item!`);
+      btn.disabled = false;
+      btn.classList.remove('opacity-60');
+    }
+
+    // =========================================================================
+    // 9. SETTINGS TAB (AUTO TIME, FESTIVALS, 12 THEMES, CUSTOMIZATION)
+    // =========================================================================
+    function renderSettings() {
+      const s = state.settings;
+      const resolved = resolveActiveTheme();
+
+      document.getElementById('toggleAutoFestival').classList.toggle('active', s.autoFestival);
+      document.getElementById('toggleAutoTime').classList.toggle('active', s.autoTimeTheme);
+      document.getElementById('toggleScreenOnOnly').classList.toggle('active', s.screenOnOnly);
+
+      const festOptions = [
+        { id: 'none', label: 'Reset to Auto' },
+        { id: 'ugadi', label: '🥭 Ugadi' },
+        { id: 'diwali', label: '🪔 Diwali' },
+        { id: 'holi', label: '🌈 Holi' },
+        { id: 'sankranti', label: '🪁 Sankranti' },
+        { id: 'christmas', label: '🎄 Christmas' },
+        { id: 'newyear', label: '🎆 New Year' }
+      ];
+      document.getElementById('festivalPreviewChips').innerHTML = festOptions.map(f => `
+        <button onclick="setFestivalPreview('${f.id}')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition ${s.festivalPreview === f.id ? 'bg-accent' : 'surface-var text-main'}">${f.label}</button>
+      `).join('');
+
+      const simOptions = [
+        { id: 'real', label: 'Real Time' },
+        { id: 'morning', label: '🌅 Morning' },
+        { id: 'afternoon', label: '☀️ Afternoon' },
+        { id: 'evening', label: '🌇 Evening' },
+        { id: 'night', label: '🌙 Night' }
+      ];
+      document.getElementById('timeSimChips').innerHTML = simOptions.map(sim => `
+        <button onclick="setTimeSimulator('${sim.id}')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition ${s.timeSimulator === sim.id ? 'bg-accent' : 'surface-var text-main'}">${sim.label}</button>
+      `).join('');
+
+      const slots = [
+        { key: 'morning', label: 'Morning (5 AM – 12 PM)' },
+        { key: 'afternoon', label: 'Afternoon (12 PM – 5 PM)' },
+        { key: 'evening', label: 'Evening (5 PM – 8 PM)' },
+        { key: 'night', label: 'Night (8 PM – 5 AM)' }
+      ];
+      document.getElementById('timeSlotMappings').innerHTML = slots.map(slot => `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs text-muted">${slot.label}</span>
+          <select onchange="setTimeSlotTheme('${slot.key}', this.value)" class="px-2.5 py-1.5 rounded-xl surface-var text-xs font-semibold outline-none">
+            ${ALL_THEMES.filter(t => !t.isFestival).map(t => `<option value="${t.id}" ${s.timeSlotThemes[slot.key] === t.id ? 'selected' : ''}>${t.icon} ${t.name}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+
+      document.getElementById('themePickerGrid').innerHTML = ALL_THEMES.map(t => {
+        const active = resolved.themeId === t.id;
+        return `
+          <button onclick="selectManualTheme('${t.id}')" class="rounded-2xl p-2 text-left transition active:scale-95 border-2 ${active ? 'border-[var(--accent)]' : 'border-transparent surface-var'}">
+            <div class="h-8 rounded-xl mb-1 flex items-center justify-between px-2 shadow-inner" style="background:${t.preview}">
+              <span class="text-xs">${t.icon}</span>
+              <span class="w-2.5 h-2.5 rounded-full shadow" style="background:${t.accent}"></span>
+            </div>
+            <p class="text-[11px] font-bold text-center truncate">${t.name}</p>
+          </button>
+        `;
+      }).join('');
+
+      const resolvedObj = ALL_THEMES.find(t => t.id === resolved.themeId);
+      const currentAccent = (s.customAccent || (resolvedObj ? resolvedObj.accent : '#F5B700')).toLowerCase();
+      document.getElementById('accentSwatches').innerHTML = ACCENTS.map(hex => {
+        const selected = currentAccent === hex.toLowerCase();
+        return `
+          <button onclick="setAccent('${hex}')" class="w-8 h-8 rounded-full flex items-center justify-center transition active:scale-90 ${selected ? 'ring-2 ring-offset-2 ring-offset-[var(--surface)] ring-[var(--text)]' : ''}" style="background:${hex}">
+            ${selected ? '<span class="text-[#0E1015] font-bold text-xs">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('textSizeChips').innerHTML = ['Compact', 'Normal', 'Large'].map(sz => `
+        <button onclick="setTextSize('${sz}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${s.textSize === sz ? 'bg-accent' : 'surface-var text-main'}">${sz}</button>
+      `).join('');
+
+      document.getElementById('scrollSpeedChips').innerHTML = [3, 5, 8, 12].map(sec => `
+        <button onclick="setScrollSpeed(${sec})" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${s.todoScrollSec === sec ? 'bg-accent' : 'surface-var text-main'}">${sec}s</button>
+      `).join('');
+
+      document.getElementById('categoryIntervalChips').innerHTML = [10, 15, 20, 45].map(sec => `
+        <button onclick="setCategoryInterval(${sec})" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${s.categoryIntervalSec === sec ? 'bg-accent' : 'surface-var text-main'}">${sec}s</button>
+      `).join('');
+
+      document.getElementById('categoryTogglesList').innerHTML = CATEGORY_ORDER.map(cat => {
+        const enabled = s.enabledCategories.includes(cat);
+        return `
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium">${cat === 'TODO' ? 'TO-DO' : cat}</span>
+            <div onclick="toggleCategory('${cat}')" class="toggle-track ${enabled ? 'active' : ''}"><div class="toggle-thumb"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setFestivalPreview(id) {
+      state.settings.festivalPreview = id;
+      state.settings.customAccent = null;
+      if (id !== 'none') currentCategory = 'WISH';
+      saveState();
+      applyThemeAndAccent();
+      renderSettings();
+      renderWidget(true);
+    }
+
+    function setTimeSimulator(sim) {
+      state.settings.timeSimulator = sim;
+      state.settings.autoTimeTheme = true;
+      state.settings.festivalPreview = 'none';
+      state.settings.customAccent = null;
+      if (sim === 'morning') currentCategory = 'WISH';
+      saveState();
+      applyThemeAndAccent();
+      renderSettings();
+      renderWidget(true);
+    }
+
+    function setTimeSlotTheme(slot, themeId) {
+      state.settings.timeSlotThemes[slot] = themeId;
+      state.settings.customAccent = null;
+      saveState();
+      applyThemeAndAccent();
+      renderSettings();
+    }
+
+    function selectManualTheme(themeId) {
+      state.settings.autoTimeTheme = false;
+      state.settings.festivalPreview = 'none';
+      state.settings.manualTheme = themeId;
+      state.settings.customAccent = null;
+      saveState();
+      applyThemeAndAccent();
+      renderSettings();
+      renderWidget(false);
+      showToast(`Switched to ${themeId.toUpperCase()} theme`);
+    }
+
+    function setAccent(hex) {
+      state.settings.customAccent = hex;
+      saveState();
+      applyThemeAndAccent();
+      renderSettings();
+      renderWidget(false);
+    }
+
+    function setTextSize(sz) { state.settings.textSize = sz; saveState(); renderSettings(); renderWidget(false); }
+    function setScrollSpeed(sec) { state.settings.todoScrollSec = sec; saveState(); renderSettings(); restartTimers(); }
+    function setCategoryInterval(sec) { state.settings.categoryIntervalSec = sec; saveState(); renderSettings(); restartTimers(); }
+
+    function toggleSetting(key) {
+      state.settings[key] = !state.settings[key];
+      if (key === 'autoTimeTheme' && state.settings.autoTimeTheme) {
+        state.settings.festivalPreview = 'none';
+        state.settings.customAccent = null;
+      }
+      saveState();
+      applyThemeAndAccent();
+      renderSettings();
+      renderWidget(false);
+    }
+
+    function toggleCategory(cat) {
+      const list = state.settings.enabledCategories;
+      if (list.includes(cat)) {
+        if (list.length <= 1) { showToast('At least one category must stay enabled.'); return; }
+        state.settings.enabledCategories = list.filter(c => c !== cat);
+      } else {
+        state.settings.enabledCategories = [...list, cat];
+      }
+      saveState();
+      renderSettings();
+      renderWidget(false);
+    }
+
+    // =========================================================================
+    // 10. NAVIGATION, CLOCK & UTILITIES
+    // =========================================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      ['home', 'calendar', 'library', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const navBtn = document.getElementById(`nav-${t}`);
+        navBtn.className = `flex flex-col items-center gap-1 py-1 px-3 rounded-2xl transition ${t === tab ? 'text-accent' : 'text-muted'}`;
+      });
+      if (tab === 'calendar') renderCalendar();
+      if (tab === 'library') renderLibrary();
+      if (tab === 'settings') renderSettings();
+    }
+
+    function updateClock() {
+      const el = document.getElementById('liveClockLabel');
+      if (el) el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-3 rounded-2xl text-xs font-semibold shadow-xl text-center transition-all duration-300 surface-card text-main';
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.onload = () => {
+      applyThemeAndAccent();
+      updateClock();
+      setInterval(() => {
+        updateClock();
+        if (state.settings.autoTimeTheme && state.settings.timeSimulator === 'real') {
+          applyThemeAndAccent();
+        }
+      }, 30000);
+      setInterval(checkTaskAlarms, 1000);
+      currentCategory = getPriorityWish() ? 'WISH' : 'TODO';
+      switchTab('home');
+      renderTasks();
+      renderWidget(true);
+      restartTimers();
+    };
+  </script>
+</body>
+</html>
